@@ -147,6 +147,13 @@ main{padding:16px 0 10px}
   .tg input{width:20px;height:20px;accent-color:var(--plum);margin:0}
   .lk{min-height:34px;border:1px solid var(--gold);background:transparent;border-radius:2px;padding:0 10px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--plum)}
   .lk.ok{background:var(--gold)}
+  .pl{display:flex;flex-direction:column;gap:2px;padding-left:15px}
+  .pr{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;border-top:1px dashed var(--line);padding:2px 0}
+  .pr:first-child{border-top:0}
+  .pn{flex:1 1 140px;font-size:18px;color:var(--plum);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .bt,.sv{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+  .sv{border:1px solid var(--gold);padding:0 5px}.sv.nej{border-style:dashed;color:var(--mut)}
+  .pr .tg{min-height:34px;font-family:var(--sans);font-size:13px}
   .bn{margin:-2px 0 0;padding-left:15px;font-size:18px;color:var(--plum)}.bn .lbl{margin-right:6px;vertical-align:2px}
   .g .nt{margin:0;padding-left:15px;font-style:italic;font-size:15px;color:var(--rust)}
   .st{appearance:none;-webkit-appearance:none;min-height:34px;border-radius:2px;padding:0 28px 0 12px;font-family:var(--sans);font-size:13px;font-weight:500;color:var(--mut);border:1px solid var(--line);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none' stroke='%235B2A40' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 10px center}
@@ -177,7 +184,8 @@ main{padding:16px 0 10px}
   .gt input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--plum);display:block;margin:0 auto}
   .gt .c-nm input{font-family:var(--serif);font-size:18px;font-weight:600;min-width:200px}
   .gt td:nth-child(2) select{min-width:96px}.gt td:nth-child(8) select{min-width:118px}.gt td:nth-child(9) select{min-width:56px}
-  .gt .c-gr input{min-width:140px}.gt .c-bn input{min-width:170px}.gt .c-nt input{min-width:200px}
+  .gt .c-gr input{min-width:140px}.gt .c-bn input,.gt .c-vn input{min-width:170px}
+  .gt .tt{display:block;font-size:10px;color:var(--mut);text-align:center}.gt .c-nt input{min-width:200px}
   .gt td.c{text-align:center}
   .gt .lk{white-space:nowrap}
   .empty{text-align:center;padding:30px 16px;color:var(--mut);border:1px dashed var(--rose);font-style:italic;font-size:19px}
@@ -205,7 +213,8 @@ main{padding:16px 0 10px}
   .chip{display:flex;align-items:center;gap:6px;width:100%;min-height:40px;margin:0 0 5px;padding:6px 8px;border:1px solid var(--line);background:var(--card);border-radius:2px;text-align:left;font-size:16px;font-weight:600;color:var(--plum);line-height:1.15}
   .chip em{flex:none;margin:0}
   .chip span{flex:1}
-  .chip .cb{font-weight:400;font-style:italic;color:var(--mut)}
+  .chip span{display:flex;flex-direction:column}
+  .chip .cb{font-weight:400;font-style:italic;color:var(--mut);font-size:14px;line-height:1.2}
   .chip small{flex:none;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--rust)}
   .chip:hover{border-color:var(--gold)}
   #kout .chip{background:transparent;font-weight:400}
@@ -235,7 +244,7 @@ main{padding:16px 0 10px}
   .sl h3{font-size:22px;border-bottom:1px solid var(--rose);padding-bottom:3px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
   .sl h3 small{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
   .sr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line);font-size:17px}
-  .sr .n{flex:1;font-weight:600}
+  .sr .n{flex:1;font-weight:600;display:flex;flex-direction:column}.sr .sw{font-weight:400;font-size:15px;color:var(--mut)}
   .sr .m{font-family:var(--sans);font-size:12px;color:var(--mut);white-space:nowrap}
   .tag{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold);padding:1px 6px;color:var(--rust);white-space:nowrap}
   .sn{padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}.sn b{font-weight:600}.sn i{color:var(--rust)}
@@ -291,16 +300,12 @@ dialog h3{font-size:30px}
     <label class="f">Gruppe<input id="g-group" list="groups" placeholder="Familie, venner …"></label>
   </div>
   <div class="row">
-    <label class="f">Voksne<input id="g-ad" type="number" min="0" max="20" value="1" inputmode="numeric"></label>
+    <label class="f">Voksne<input id="g-ad" type="text" placeholder="Navne, adskilt med komma" autocomplete="off"></label>
     <label class="f">Børn<input id="g-kid" type="text" placeholder="Navne, adskilt med komma" autocomplete="off"></label>
   </div>
   <div class="row">
     <label class="f">Status<select id="g-st"><option value="liste">På listen</option><option value="inviteret">Inviteret</option><option value="kommer">Kommer</option><option value="afbud">Afbud</option></select></label>
     <label class="f">Liste<select id="g-tier"><option value="A">A – skal med</option><option value="B">B – hvis plads</option></select></label>
-  </div>
-  <div class="row">
-    <label class="f">Kirken<select id="g-ch"><option value="ja">Med i Tiny Church</option><option value="nej">Kun reception</option></select></label>
-    <label class="f">Spa søndag<select id="g-spa"><option value="nej">Nej</option><option value="ja">Med til spa i Sverige</option></select></label>
   </div>
   <label class="f">Adresse / mail<input id="g-contact" placeholder="Til invitationen"></label>
   <label class="f">Note<textarea id="g-note" rows="2" placeholder="Allergier, overnatning, plus-one …"></textarea></label>
@@ -336,8 +341,18 @@ const SIDE={Signe:'Signes side',Nicolai:'Nicolais side','Fælles':'Fælles'};
 let guests=[],tasks=[],ro=false,gOK=false,tOK=false,editG=null,editT=null;
 const bar=o=>{const c={...o};delete c.id;return c};
 const num=v=>Math.max(0,parseInt(v,10)||0);
-const pers=g=>num(g.adults)+num(g.kids);
-const bn=g=>Array.isArray(g.boern)?g.boern.filter(x=>typeof x==='string'&&x.trim()):[];
+const P=g=>{if(!Array.isArray(g.personer)){const a=[];for(let i=0;i<num(g.adults);i++)a.push({id:'p'+(a.length+1),navn:i===0?String(g.name||'Gæst'):'Voksen '+(i+1),barn:false,kirke:g.church!==false,spa:!!g.spa});
+  (Array.isArray(g.boern)?g.boern:[]).forEach(n=>a.push({id:'p'+(a.length+1),navn:n,barn:true,kirke:g.church!==false,spa:false}));g.personer=a}return g.personer};
+const pers=g=>P(g).length;
+const nK=g=>P(g).filter(p=>p.kirke).length,nS=g=>P(g).filter(p=>p.spa).length;
+function synk(g){const a=P(g);g.adults=a.filter(p=>!p.barn).length;g.kids=a.filter(p=>p.barn).length;g.boern=a.filter(p=>p.barn).map(p=>p.navn);g.church=a.some(p=>p.kirke);g.spa=a.some(p=>p.spa);return g}
+function nyePersoner(g,voksne,boern){const gl=P(g),brugt=new Set(),ud=[];let i=1;const ids=new Set(gl.map(p=>p.id));const nyId=()=>{while(ids.has('p'+i))i++;ids.add('p'+i);return 'p'+i};
+  const stdK=gl.length?gl.some(p=>p.kirke):true;
+  const tag=(navn,barn)=>{const f=gl.find(p=>!brugt.has(p.id)&&p.barn===barn&&p.navn.toLowerCase()===navn.toLowerCase());if(f){brugt.add(f.id);return {...f,navn}}return {id:nyId(),navn,barn,kirke:stdK,spa:false}};
+  voksne.forEach(n=>ud.push(tag(n,false)));boern.forEach(n=>ud.push(tag(n,true)));g.personer=ud;return synk(g)}
+const svP=(g,p)=>g.svar_p&&typeof g.svar_p==='object'?g.svar_p[p.id]:null;
+const bn=g=>P(g).filter(p=>p.barn).map(p=>p.navn);
+const vn=g=>P(g).filter(p=>!p.barn).map(p=>p.navn);
 const parseB=v=>String(v||'').split(/[,;\n]+/).map(x=>x.trim().slice(0,40)).filter(Boolean).slice(0,12);
 const ogListe=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
 const pp=n=>n+(n===1?' person':' personer');
@@ -366,11 +381,11 @@ function renderG(){
  $('#tally').innerHTML=`<div class="big"><span>Listen</span><b>${sum(live)}</b></div><div><span>Kommer</span><b>${by('kommer')}</b></div><div><span>Afventer</span><b>${by('inviteret')}</b></div>`;
  const s=sum(live.filter(g=>g.side==='Signe')),n=sum(live.filter(g=>g.side==='Nicolai')),f=sum(live.filter(g=>g.side==='Fælles')),t=s+n+f||1;
  $('#split').innerHTML=`<i class="c-s" style="width:${s/t*100}%"></i><i class="c-n" style="width:${n/t*100}%"></i><i class="c-f" style="width:${f/t*100}%"></i>`;
- const b=sum(live.filter(g=>g.tier==='B')),ch=sum(live.filter(g=>g.church!==false)),sp=live.filter(g=>g.spa===true).reduce((t,g)=>t+num(g.adults),0);
+ const b=sum(live.filter(g=>g.tier==='B')),ch=live.reduce((t,g)=>t+nK(g),0),sp=live.reduce((t,g)=>t+nS(g),0);
  $('#legend').innerHTML=`<span class="ch">I kirken ${ch}</span><span class="ch">Spa ${sp}</span><span><em class="c-s"></em>Signe ${s}</span><span><em class="c-n"></em>Nicolai ${n}</span><span><em class="c-f"></em>Fælles ${f}</span>${by('liste')?`<span>Ikke inviteret ${by('liste')}</span>`:''}${kids?`<span>Børn ${kids}</span>`:''}${b?`<span>B-liste ${b}</span>`:''}${by('afbud')?`<span>Afbud ${by('afbud')}</span>`:''}`;
  $('#t-gn').textContent=sum(live)||'';renderK();renderS();
  const q=flt.q.toLowerCase();
- const rows=guests.filter(g=>(flt.st==='alle'||g.status===flt.st)&&(flt.sd==='alle'||g.side===flt.sd)&&(!q||[g.name,g.group,g.note,g.contact,...bn(g)].join(' ').toLowerCase().includes(q)))
+ const rows=guests.filter(g=>(flt.st==='alle'||g.status===flt.st)&&(flt.sd==='alle'||g.side===flt.sd)&&(!q||[g.name,g.group,g.note,g.contact,...P(g).map(p=>p.navn)].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>String(a.name).localeCompare(String(b.name),'da'));
  if(!gOK){$('#glist').innerHTML='';return}
  const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Naboer','Tennis','Børn'];
@@ -379,7 +394,8 @@ function renderG(){
  const step=(g,f,lbl)=>`<span class="pm"><span class="lbl">${lbl}</span><button class="step w" data-f="${f}" data-d="-1" aria-label="Færre ${lbl.toLowerCase()} – ${esc(g.name)}">−</button><b>${num(g[f])}</b><button class="step w" data-f="${f}" data-d="1" aria-label="Flere ${lbl.toLowerCase()} – ${esc(g.name)}">+</button></span>`;
  const row=g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
   return `<div class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="r1"><em class="c-${sk}" title="${esc(SIDE[g.side]||g.side||'')}"></em><button class="ed nm" aria-label="Ret ${esc(g.name)}">${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</button><select class="st" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(ST).map(([v,l])=>`<option value="${v}" ${g.status===v?'selected':''}>${l}</option>`).join('')}</select></div>
-  ${bn(g).length?`<p class="bn"><span class="lbl">Børn</span> ${esc(ogListe(bn(g)))}</p>`:''}<div class="r2">${step(g,'adults','Voksne')}<label class="tg"><input type="checkbox" class="ck" data-f="church" ${g.church!==false?'checked':''} ${ro?'disabled':''}> Kirke</label><label class="tg"><input type="checkbox" class="ck" data-f="spa" ${g.spa?'checked':''} ${ro?'disabled':''}> Spa</label><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link · ${ver(g)}</button>${g.svar?`<span class="tag">${g.svar==='ja'?'Svar: kommer':'Svar: afbud'}</span>`:''}</div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
+  <div class="pl">${P(g).map(p=>{const v=svP(g,p);return `<div class="pr" data-pid="${esc(p.id)}"><span class="pn">${esc(p.navn)}${p.barn?'<small class="bt">barn</small>':''}${v?`<small class="sv ${v.kommer?'ja':'nej'}">${v.kommer?(v.spa?'Kommer · spa':'Kommer'):'Kommer ikke'}</small>`:''}</span><label class="tg"><input type="checkbox" class="pk" data-f="kirke" ${p.kirke?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} i kirken"> Kirke</label><label class="tg"><input type="checkbox" class="pk" data-f="spa" ${p.spa?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} til spa"> Spa</label></div>`}).join('')}</div>
+  <div class="r2"><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link · ${ver(g)}</button>${g.svar?`<span class="tag">${g.svar==='ja'?'Har svaret':'Svar: afbud'}</span>`:''}</div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
  if(!rows.length){skipListe=false;$('#glist').innerHTML=`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;return}
  if(visning==='gitter'&&skipListe){skipListe=false;return}
  const ae=document.activeElement;if(visning==='gitter'&&ae&&$('#glist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName))return;
@@ -387,19 +403,20 @@ function renderG(){
  if(visning==='gitter'){
   const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${esc(k)}" ${v===k?'selected':''}>${esc(l)}</option>`).join('');
   const dis=ro?'disabled':'';
-  const tr=g=>`<tr class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><td class="c-nm"><input data-col="name" value="${esc(g.name)}" aria-label="Navn" ${dis}></td><td><select data-col="side" aria-label="Side" ${dis}>${opt({Signe:'Signe',Nicolai:'Nicolai','Fælles':'Fælles'},g.side)}</select></td><td class="c-gr"><input data-col="group" list="groups" value="${esc(g.group||'')}" aria-label="Gruppe" ${dis}></td><td class="c"><input type="number" min="0" max="20" data-col="adults" value="${num(g.adults)}" aria-label="Voksne" ${dis}></td><td class="c-bn"><input data-col="boern" value="${esc(bn(g).join(', '))}" placeholder="—" aria-label="Børn" ${dis}></td><td class="c"><input type="checkbox" data-col="church" ${g.church!==false?'checked':''} aria-label="Kirke" ${dis}></td><td class="c"><input type="checkbox" data-col="spa" ${g.spa?'checked':''} aria-label="Spa" ${dis}></td><td><select data-col="status" aria-label="Status" ${dis}>${opt(ST,g.status)}</select></td><td><select data-col="tier" aria-label="Liste" ${dis}>${opt({A:'A',B:'B'},g.tier||'A')}</select></td><td class="c-nt"><input data-col="note" value="${esc(g.note||'')}" aria-label="Note" ${dis}></td><td><button class="lk w">Link · ${ver(g)}</button></td></tr>`;
-  $('#glist').innerHTML=`<div class="gw"><table class="gt"><thead><tr><th>Navn</th><th>Side</th><th>Gruppe</th><th>Voksne</th><th>Børn (navne)</th><th>Kirke</th><th>Spa</th><th>Status</th><th>Liste</th><th>Note</th><th>Invitation</th></tr></thead><tbody>${sortG(rows.slice()).map(tr).join('')}</tbody></table></div>`;
+  const tr=g=>`<tr class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><td class="c-nm"><input data-col="name" value="${esc(g.name)}" aria-label="Navn" ${dis}></td><td><select data-col="side" aria-label="Side" ${dis}>${opt({Signe:'Signe',Nicolai:'Nicolai','Fælles':'Fælles'},g.side)}</select></td><td class="c-gr"><input data-col="group" list="groups" value="${esc(g.group||'')}" aria-label="Gruppe" ${dis}></td><td class="c-vn"><input data-col="voksne" value="${esc(vn(g).join(', '))}" placeholder="—" aria-label="Voksne" ${dis}></td><td class="c-bn"><input data-col="boern" value="${esc(bn(g).join(', '))}" placeholder="—" aria-label="Børn" ${dis}></td><td class="c"><input type="checkbox" data-col="allekirke" data-n="${nK(g)}" data-t="${pers(g)}" ${pers(g)&&nK(g)===pers(g)?'checked':''} aria-label="Alle i kirken" ${dis}><small class="tt">${nK(g)}/${pers(g)}</small></td><td class="c"><input type="checkbox" data-col="allespa" data-n="${nS(g)}" data-t="${pers(g)}" ${pers(g)&&nS(g)===pers(g)?'checked':''} aria-label="Alle til spa" ${dis}><small class="tt">${nS(g)}/${pers(g)}</small></td><td><select data-col="status" aria-label="Status" ${dis}>${opt(ST,g.status)}</select></td><td><select data-col="tier" aria-label="Liste" ${dis}>${opt({A:'A',B:'B'},g.tier||'A')}</select></td><td class="c-nt"><input data-col="note" value="${esc(g.note||'')}" aria-label="Note" ${dis}></td><td><button class="lk w">Link · ${ver(g)}</button></td></tr>`;
+  $('#glist').innerHTML=`<div class="gw"><table class="gt"><thead><tr><th>Navn</th><th>Side</th><th>Gruppe</th><th>Voksne</th><th>Børn</th><th>Kirke</th><th>Spa</th><th>Status</th><th>Liste</th><th>Note</th><th>Invitation</th></tr></thead><tbody>${sortG(rows.slice()).map(tr).join('')}</tbody></table></div>`;
+  $('#glist').querySelectorAll('input[data-n]').forEach(c=>{const n=+c.dataset.n,t=+c.dataset.t;c.indeterminate=n>0&&n<t});
   return}
  const grupper=list=>{const ks=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
   return ks.map(k=>{const gs=list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)||String(x.name).localeCompare(String(y.name),'da'));
    const lv=gs.filter(g=>g.status!=='afbud');
-   return `<section class="grp"><h3 class="gh">${esc(k)}<small>${pp(sum(lv))} · ${sum(lv.filter(g=>g.church!==false))} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')};
+   return `<section class="grp"><h3 class="gh">${esc(k)}<small>${pp(sum(lv))} · ${lv.reduce((t,g)=>t+nK(g),0)} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')};
  const side=(navn,sk,list)=>list.length?`<div class="side"><h2 class="sh"><span><em class="c-${sk}"></em>${navn}</span><small>${pp(sum(list.filter(g=>g.status!=='afbud')))}</small></h2>${grupper(list)}</div>`:'';
  const sg=rows.filter(g=>g.side==='Signe'),ng=rows.filter(g=>g.side==='Nicolai'),fg=rows.filter(g=>g.side!=='Signe'&&g.side!=='Nicolai');
  $('#glist').innerHTML=`<div class="sides">${side('Signes gæster','s',sg)}${side('Nicolais gæster','n',ng)}</div>${side('Fælles','f',fg)}`;
 }
 const CAP=50;
-const ver=g=>g.spa?'A':g.church!==false?'B':'C';
+const ver=g=>nS(g)?'A':nK(g)?'B':'C';
 async function kopierLink(g,btn){try{const j=await rpc('b_link',{kode,rid:g.id});if(!j||!j.ok){logud('Koden er skiftet. Skriv den nye.');return}
  const url=new URL('../#'+j.token,location.href).href;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch{}
  if(btn){const t=btn.textContent;btn.textContent=ok?'Kopieret ✓':'Se link øverst';btn.classList.add('ok');setTimeout(()=>{btn.textContent=t;btn.classList.remove('ok')},2200)}
@@ -407,15 +424,18 @@ async function kopierLink(g,btn){try{const j=await rpc('b_link',{kode,rid:g.id})
  if(g.status==='liste'){g.status='inviteret';renderG();gem('gaester',g.id,bar(g))}}
  catch(e){msg('Kunne ikke lave linket lige nu – prøv igen om lidt.')}}
 function renderS(){
- const sum=a=>a.reduce((s,g)=>s+pers(g),0),pk=g=>g.svar==='ja'&&g.svar_antal!=null?num(g.svar_antal):pers(g);
+ const sum=a=>a.reduce((s,g)=>s+pers(g),0);
+ const kommerP=g=>{if(g.svar_p)return P(g).filter(p=>svP(g,p)?.kommer);if(g.svar==='ja'){const n=g.svar_antal!=null?num(g.svar_antal):pers(g);return P(g).slice(0,n)}return g.status==='kommer'?P(g):[]};
+ const pk=g=>kommerP(g).length;
  const kom=guests.filter(g=>g.status==='kommer'),af=guests.filter(g=>g.status==='afbud'),mangler=guests.filter(g=>g.status==='liste'||g.status==='inviteret');
  const svarede=guests.filter(g=>g.svar).length,kp=kom.reduce((s,g)=>s+pk(g),0);
- const kk=kom.filter(g=>g.church!==false).reduce((s,g)=>s+pk(g),0),ks=kom.filter(g=>g.spa&&g.svar_spa!=='nej').reduce((s,g)=>s+Math.min(num(g.adults),pk(g)),0);
+ const kk=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.kirke).length,0);
+ const ks=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.spa&&(g.svar_p?svP(g,p)?.spa:g.svar_spa!=='nej')).length,0);
  $('#t-sn').textContent=gOK&&guests.length?svarede+'/'+guests.length:'';
  $('#stally').innerHTML=`<div><span>Har svaret</span><b>${svarede}</b><small>af ${guests.length} invitationer</small></div><div><span>Kommer</span><b>${kp}</b><small>personer</small></div><div><span>Afbud</span><b>${af.length}</b><small>invitationer</small></div><div><span>Mangler svar</span><b>${mangler.length}</b><small>invitationer</small></div>`;
  $('#ssub').innerHTML=`Af dem, der kommer: <b>${kk}</b> i kirken · <b>${ks}</b> med til spa`;
  const dato=t=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(t||'');return m?Number(m[2])+'/'+Number(m[1]):''};
- const sr=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span>${g.church!==false?'<span class="tag">Kirke</span>':''}${g.spa?`<span class="tag">${g.svar_spa==='nej'?'Spa: nej':'Spa'}</span>`:''}<span class="m">${[g.status==='kommer'?pk(g)+' pers.':'',dato(g.svar_tid)].filter(Boolean).join(' · ')}</span></div>`;
+ const sr=g=>{const ja=kommerP(g),nej=g.svar_p?P(g).filter(p=>svP(g,p)&&!svP(g,p).kommer):[];return `<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}<i class="sw">${g.status==='kommer'?esc(ogListe(ja.map(p=>p.navn)))+(nej.length?' · ikke '+esc(ogListe(nej.map(p=>p.navn))):''):''}</i></span><span class="m">${[g.status==='kommer'?pk(g)+' pers.':'',dato(g.svar_tid)].filter(Boolean).join(' · ')}</span></div>`};
  const srl=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><span class="m">${ver(g)} · ${g.status==='inviteret'?'inviteret':'ikke sendt'}</span><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link</button></div>`;
  const noter=guests.filter(g=>g.svar_note);
  const sek=(t,list,f,tom)=>`<div class="sl"><h3>${t}<small>${list.length}</small></h3>${list.length?list.map(f).join(''):`<p class="sempty">${tom}</p>`}</div>`;
@@ -423,30 +443,32 @@ function renderS(){
 }
 document.querySelector('#slists').addEventListener('click',e=>{const b=e.target.closest('.lk');if(!b)return;const g=guests.find(x=>x.id===b.closest('[data-id]')?.dataset.id);if(g)kopierLink(g,b)});
 function renderK(){
- const live=guests.filter(g=>g.status!=='afbud'),sum=a=>a.reduce((s,g)=>s+pers(g),0);
- const inn=live.filter(g=>g.church!==false),out=live.filter(g=>g.church===false),n=sum(inn);
+ const live=guests.filter(g=>g.status!=='afbud');
+ const del=(g,ja)=>P(g).filter(p=>!!p.kirke===ja);
+ const inn=live.filter(g=>del(g,true).length),out=live.filter(g=>del(g,false).length);
+ const n=live.reduce((t,g)=>t+nK(g),0),m=live.reduce((t,g)=>t+pers(g)-nK(g),0);
  $('#kn').textContent=n;$('#t-kn').textContent=gOK?n+'/'+CAP:'';$('#kb').style.width=Math.min(100,n/CAP*100)+'%';
  $('#km').classList.toggle('over',n>CAP);
  $('#kmsg').textContent=n>CAP?`${n-CAP} for mange – tryk på en gæst for at flytte den til receptionen`:n===CAP?'Fuldt hus':`${CAP-n} ${CAP-n===1?'plads':'pladser'} tilbage`;
- $('#kin-n').textContent=pp(sum(inn));$('#kout-n').textContent=pp(sum(out));
- const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Børn'];
+ $('#kin-n').textContent=pp(n);$('#kout-n').textContent=pp(m);
+ const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger'];
  const gk=g=>(g.group||'').trim()||'Uden gruppe';
- const col=list=>{if(!list.length)return '<p class="kempty">Ingen her</p>';
+ const col=(list,ja)=>{if(!list.length)return '<p class="kempty">Ingen her</p>';
   const keys=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
-  return keys.map(k=>`<div class="kg"><h4>${esc(k)}</h4>${list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)).map(g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
-   return `<button class="chip" draggable="${ro?'false':'true'}" data-id="${esc(g.id)}" aria-label="${esc(g.name)}, ${pers(g)} – flyt"><em class="c-${sk}"></em><span>${esc(g.name)}${bn(g).length?`<i class="cb"> + ${esc(ogListe(bn(g)))}</i>`:''}</span><small>${pers(g)}</small></button>`}).join('')}</div>`).join('')};
- $('#kin').innerHTML=gOK?col(inn):'';$('#kout').innerHTML=gOK?col(out):'';
+  return keys.map(k=>`<div class="kg"><h4>${esc(k)}</h4>${list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)).map(g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';const d=del(g,ja);
+   return `<button class="chip" draggable="${ro?'false':'true'}" data-id="${esc(g.id)}" data-k="${ja?'ja':'nej'}" aria-label="${esc(g.name)}, ${d.length} – flyt"><em class="c-${sk}"></em><span>${esc(g.name)}<i class="cb">${esc(ogListe(d.map(p=>p.navn)))}</i></span><small>${d.length}</small></button>`}).join('')}</div>`).join('')};
+ $('#kin').innerHTML=gOK?col(inn,true):'';$('#kout').innerHTML=gOK?col(out,false):'';
 }
+function flytK(g,fra,til){if(!g||ro||fra===til)return;P(g).forEach(p=>{if(!!p.kirke===fra)p.kirke=til});synk(g);renderG();gem('gaester',g.id,bar(g))}
 {const cols=document.querySelector('#v-k .cols');let trukket=null;
- cols.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c||ro){e.preventDefault();return}trukket=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',trukket)}catch{}});
+ cols.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c||ro){e.preventDefault();return}trukket={id:c.dataset.id,k:c.dataset.k==='ja'};c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',c.dataset.id+'|'+c.dataset.k)}catch{}});
  cols.addEventListener('dragend',e=>{e.target.closest?.('.chip')?.classList.remove('drag');cols.querySelectorAll('.col.over').forEach(c=>c.classList.remove('over'));trukket=null});
  cols.addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col||!trukket)return;e.preventDefault();e.dataTransfer.dropEffect='move';cols.querySelectorAll('.col').forEach(c=>c.classList.toggle('over',c===col))});
  cols.addEventListener('dragleave',e=>{const col=e.target.closest('.col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('over')});
  cols.addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col)return;e.preventDefault();col.classList.remove('over');
-  const id=trukket||e.dataTransfer.getData('text/plain');const g=guests.find(x=>x.id===id);trukket=null;if(!g||ro)return;
-  const ny=col.dataset.kirke==='ja';if((g.church!==false)===ny)return;g.church=ny;renderG();gem('gaester',g.id,bar(g))});}
-document.querySelector('#v-k .cols').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||ro)return;const g=guests.find(x=>x.id===b.dataset.id);if(!g)return;
- g.church=g.church===false;renderG();gem('gaester',g.id,bar(g))});
+  let t=trukket;if(!t){const [id,k]=(e.dataTransfer.getData('text/plain')||'').split('|');t={id,k:k==='ja'}}trukket=null;
+  flytK(guests.find(x=>x.id===t.id),t.k,col.dataset.kirke==='ja')});}
+document.querySelector('#v-k .cols').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||ro)return;const fra=b.dataset.k==='ja';flytK(guests.find(x=>x.id===b.dataset.id),fra,!fra)});
 $('#q').addEventListener('input',e=>{flt.q=e.target.value;renderG()});
 $('#fst').addEventListener('change',e=>{flt.st=e.target.value;renderG()});
 $('#fsd').addEventListener('change',e=>{flt.sd=e.target.value;renderG()});
@@ -457,13 +479,14 @@ const gOf=el=>guests.find(x=>x.id===el.closest('.g')?.dataset.id);
 $('#glist').addEventListener('change',e=>{const el=e.target,g=gOf(el);if(!g)return;
  if(el.dataset.col){const c=el.dataset.col;
   if(c==='name'){const v=el.value.trim();if(!v){el.value=g.name;return}g.name=v.slice(0,120)}
-  else if(c==='adults'){g[c]=Math.min(20,num(el.value));el.value=g[c]}
-  else if(c==='boern'){g.boern=parseB(el.value);g.kids=g.boern.length;el.value=g.boern.join(', ')}
-  else if(c==='church'||c==='spa')g[c]=el.checked;
+  else if(c==='voksne'||c==='boern'){const tr0=el.closest('tr');nyePersoner(g,parseB(tr0.querySelector('[data-col=voksne]').value),parseB(tr0.querySelector('[data-col=boern]').value));el.value=(c==='voksne'?vn(g):bn(g)).join(', ');
+   for(const [k,f] of [['allekirke',nK],['allespa',nS]]){const cb=tr0.querySelector(`[data-col=${k}]`);cb.dataset.n=f(g);cb.dataset.t=pers(g);cb.checked=pers(g)>0&&f(g)===pers(g);cb.indeterminate=f(g)>0&&f(g)<pers(g);cb.nextElementSibling.textContent=f(g)+'/'+pers(g)}}
+  else if(c==='allekirke'||c==='allespa'){const f=c==='allekirke'?'kirke':'spa';P(g).forEach(p=>p[f]=el.checked);synk(g);el.indeterminate=false;el.dataset.n=el.checked?pers(g):0;el.nextElementSibling.textContent=(el.checked?pers(g):0)+'/'+pers(g)}
   else if(c==='note'||c==='group')g[c]=el.value.trim().slice(0,c==='note'?500:60);
   else g[c]=el.value;
   const tr=el.closest('tr');if(tr){tr.dataset.st=g.status;const lk=tr.querySelector('.lk');if(lk)lk.textContent='Link · '+ver(g)}
-  skipListe=true;renderG();gem('gaester',g.id,bar(g));return}
+  synk(g);skipListe=true;renderG();gem('gaester',g.id,bar(g));return}
+ if(el.classList.contains('pk')){const pe=P(g).find(x=>x.id===el.closest('.pr')?.dataset.pid);if(!pe)return;pe[el.dataset.f]=el.checked;synk(g);renderG();gem('gaester',g.id,bar(g));return}
  if(el.classList.contains('st'))g.status=el.value;else if(el.classList.contains('ck'))g[el.dataset.f]=el.checked;else return;
  renderG();gem('gaester',g.id,bar(g))});
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('.ed,.step,.lk');if(!b)return;const g=gOf(b);if(!g)return;
@@ -472,19 +495,21 @@ $('#glist').addEventListener('click',e=>{const b=e.target.closest('.ed,.step,.lk
  const f=b.dataset.f;g[f]=Math.max(0,num(g[f])+Number(b.dataset.d));renderG();gem('gaester',g.id,bar(g))});
 function openG(g){editG=g||null;$('#dgh').textContent=g?'Redigér gæst':'Ny gæst';
  $('#g-name').value=g?.name||'';$('#g-side').value=g?.side||'Signe';$('#g-group').value=g?.group||'';
- $('#g-ad').value=g?num(g.adults):1;$('#g-kid').value=g?bn(g).join(', '):'';$('#g-st').value=g?.status||'liste';
- $('#g-tier').value=g?.tier||'A';$('#g-ch').value=g?.church===false?'nej':'ja';$('#g-spa').value=g?.spa?'ja':'nej';$('#g-contact').value=g?.contact||'';$('#g-note').value=g?.note||'';
+ $('#g-ad').value=g?vn(g).join(', '):'';$('#g-kid').value=g?bn(g).join(', '):'';$('#g-st').value=g?.status||'liste';
+ $('#g-tier').value=g?.tier||'A';$('#g-contact').value=g?.contact||'';$('#g-note').value=g?.note||'';
  const d=$('#g-del');d.hidden=!g;d.textContent='Slet';d.dataset.arm='';$('#dg').showModal();$('#g-name').focus()}
 $('#addG').addEventListener('click',()=>openG(null));
 $('#fg').addEventListener('submit',async e=>{e.preventDefault();
- const data={name:$('#g-name').value.trim(),side:$('#g-side').value,group:$('#g-group').value.trim(),adults:num($('#g-ad').value),boern:parseB($('#g-kid').value),kids:parseB($('#g-kid').value).length,status:$('#g-st').value,tier:$('#g-tier').value,church:$('#g-ch').value!=='nej',spa:$('#g-spa').value==='ja',contact:$('#g-contact').value.trim(),note:$('#g-note').value.trim(),created:editG?.created||Date.now()};
+ const nm=$('#g-name').value.trim();let vo=parseB($('#g-ad').value);const bo=parseB($('#g-kid').value);if(!vo.length&&!bo.length&&nm)vo=[nm];
+ const base=editG?{...editG,personer:P(editG).map(p=>({...p}))}:{personer:[]};nyePersoner(base,vo,bo);
+ const data={name:nm,side:$('#g-side').value,group:$('#g-group').value.trim(),personer:base.personer,adults:base.adults,kids:base.kids,boern:base.boern,church:base.church,spa:base.spa,status:$('#g-st').value,tier:$('#g-tier').value,contact:$('#g-contact').value.trim(),note:$('#g-note').value.trim(),created:editG?.created||Date.now()};
  if(!data.name)return;$('#dg').close();
  const id=editG?editG.id:nyId('g');guests=guests.filter(x=>x.id!==id).concat([{...data,id}]);renderG();await gem('gaester',id,data)});
 $('#g-del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Ja, slet';return}
  $('#dg').close();if(editG){guests=guests.filter(x=>x.id!==editG.id);renderG();await slet('gaester',editG.id)}});
 $('#cp').addEventListener('click',async()=>{const c=v=>String(v??'').replace(/[\t\n\r]+/g,' ');
- const tsv=[['Navn','Side','Gruppe','Liste','Voksne','Børn','Status','Kirke','Spa','Adresse/mail','Note'].join('\t')].concat(
-  [...guests].sort((a,b)=>String(a.name).localeCompare(String(b.name),'da')).map(g=>[g.name,g.side,g.group,g.tier,num(g.adults),bn(g).join(', '),ST[g.status]||g.status,g.church===false?'Kun reception':'Ja',g.spa?'Ja':'Nej',g.contact,g.note].map(c).join('\t'))).join('\n');
+ const tsv=[['Navn','Side','Gruppe','Liste','Voksne','Børn','Status','I kirken','Til spa','Adresse/mail','Note'].join('\t')].concat(
+  [...guests].sort((a,b)=>String(a.name).localeCompare(String(b.name),'da')).map(g=>[g.name,g.side,g.group,g.tier,vn(g).join(', '),bn(g).join(', '),ST[g.status]||g.status,P(g).filter(p=>p.kirke).map(p=>p.navn).join(', '),P(g).filter(p=>p.spa).map(p=>p.navn).join(', '),g.contact,g.note].map(c).join('\t'))).join('\n');
  const box=$('#cpbox');try{await navigator.clipboard.writeText(tsv);$('#cp').textContent='Kopieret ✓';setTimeout(()=>$('#cp').textContent='Kopiér til Excel',2000);box.style.display='none'}
  catch{box.value=tsv;box.style.display='block';box.focus();box.select();msg('Markér teksten herunder og kopiér den – den kan sættes direkte ind i Excel.')}});
 

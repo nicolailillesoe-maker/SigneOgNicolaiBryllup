@@ -40,6 +40,14 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
 .f{display:flex;flex-direction:column;gap:6px;margin-top:14px;text-align:left;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
 .f select,.f textarea{min-height:48px;border:1px solid var(--rose);border-radius:2px;padding:10px 12px;background:var(--card);color:var(--plum);font:400 16px var(--sans);letter-spacing:normal;text-transform:none}
 .q{margin:16px 0 6px;text-align:left;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.pp{text-align:left;border-top:1px solid var(--line);padding:12px 0 10px}
+.pp:first-child{border-top:0;padding-top:4px}
+.pp .pn{font-size:22px;font-weight:600;line-height:1.2}
+.pp .pi{margin:0 0 8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
+.pp .two-btn{margin-top:6px}
+.pp .btn{min-height:44px;font-size:13px}
+.pp .spq{margin-top:8px}
+.pp .spq p{margin:0 0 4px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
 .err{color:var(--rust);font-style:italic;min-height:1.3em;margin:10px 0 0}
 .tak{margin:26px auto 0;max-width:420px;border:1px solid var(--gold);padding:18px}
 .tak p{margin:0}.tak .big{font-size:26px;font-weight:600;margin-bottom:4px}
@@ -83,7 +91,8 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <div class="rsvp" id="rsvp">
       <h2 id="rq">Kan I komme?</h2>
       <p class="fr">Svar senest 1. juni 2027</p>
-      <div class="two-btn"><button class="btn" id="ja" type="button">Vi kommer</button><button class="btn" id="nej" type="button">Vi kan desværre ikke</button></div>
+      <div id="plist"></div>
+      <div class="two-btn" id="samlet"><button class="btn" id="ja" type="button">Vi kommer</button><button class="btn" id="nej" type="button">Vi kan desværre ikke</button></div>
       <div id="jaflt" hidden>
         <label class="f" id="antal-l">Hvor mange kommer?<select id="antal"></select></label>
         <div id="spaq" hidden><p class="q">Med til spa søndag?</p><div class="two-btn"><button class="btn" id="spa-ja" type="button">Ja, gerne</button><button class="btn" id="spa-nej" type="button">Nej tak</button></div></div>
@@ -104,36 +113,58 @@ const $=s=>document.querySelector(s);
 const API='https://ybwolopmncdwsynnmubg.supabase.co/rest/v1/rpc/',KEY='sb_publishable_LtXnkkAJ1xfcizTbsv_zUA_fh-d8fAz';
 const VIELSE_KL=''; // fx 'Kl. 15.00', når kirken har bekræftet
 const tok=decodeURIComponent((location.hash||'').slice(1));
-let inv=null,valg=null,spaValg=null;
+let inv=null,valg=null,spaValg=null,PM=false,ps={};
 async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
  let j=null;try{j=await r.json()}catch{}if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j}
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function blk(h,lines){const d=el('div','blk');d.append(el('h2',null,h));const p=el('p');lines.forEach((l,i)=>{if(i)p.append(document.createElement('br'));p.append(l)});d.append(p);return d}
 const ene=()=>((inv.adults||0)+(inv.kids||0))<=1;
+const PL=()=>Array.isArray(inv.personer)?inv.personer:[];
+const ogL=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
+function hvad(p){return [p.kirke?'Vielse':'',  'fest', p.spa?'spa søndag':''].filter(Boolean).join(' · ')}
+function visP(){const box=$('#plist');box.innerHTML='';
+ PL().forEach(p=>{const a=ps[p.id]||{};const d=el('div','pp');d.dataset.pid=p.id;
+  d.append(el('div','pn',p.navn));const i=el('p','pi',hvad(p));d.append(i);
+  const tb=el('div','two-btn');const bj=el('button','btn'+(a.kommer===true?' on':''),'Kommer');bj.type='button';bj.dataset.v='ja';const bn=el('button','btn'+(a.kommer===false?' on':''),'Kommer ikke');bn.type='button';bn.dataset.v='nej';tb.append(bj,bn);d.append(tb);
+  if(p.spa&&a.kommer===true){const q=el('div','spq');q.append(el('p',null,'Med til spa søndag?'));const t2=el('div','two-btn');const sj=el('button','btn'+(a.spa===true?' on':''),'Ja, gerne');sj.type='button';sj.dataset.s='ja';const sn=el('button','btn'+(a.spa===false?' on':''),'Nej tak');sn.type='button';sn.dataset.s='nej';t2.append(sj,sn);q.append(t2);d.append(q)}
+  box.append(d)})}
 function vis(){
  const n=(inv.adults||0)+(inv.kids||0),en=ene();
  $('#hi').textContent='Kære '+inv.name;
  const b=$('#blocks');b.innerHTML='';
  if(inv.church){b.classList.add('two');b.append(blk('Vielse',[VIELSE_KL||'Tidspunkt følger','Tiny Church','Nordhavn']),blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
  else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']),el('p','txt','Vi bliver viet i en lille kreds i Tiny Church og glæder os til at fejre det med '+(en?'dig':'jer')+' på Nordhus fra kl. 16.'))}
+ PM=PL().length>0;
+ if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
  $('#spa').hidden=!inv.spa;$('#voksne').hidden=(inv.kids||0)>0;
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
  $('#ja').textContent=en?'Jeg kommer':'Vi kommer';$('#nej').textContent=en?'Jeg kan desværre ikke':'Vi kan desværre ikke';
  const s=$('#antal');s.innerHTML='';for(let i=1;i<=Math.max(1,n);i++)s.append(new Option(i===1?'1 person':i+' personer',String(i)));s.value=String(Math.max(1,n));
  $('#antal-l').hidden=n<=1;$('#spaq').hidden=!inv.spa;
+ $('#samlet').hidden=PM;$('#plist').hidden=!PM;if(PM){$('#jaflt').hidden=true;$('#rq').textContent=PL().length===1?'Kan du komme?':'Hvem kommer?';ps={};if(inv.svar_p&&typeof inv.svar_p==='object')for(const p of PL()){const v=inv.svar_p[p.id];if(v)ps[p.id]={kommer:!!v.kommer,spa:p.spa&&v.kommer?!!v.spa:undefined}}visP()}
  if(inv.svar){valg=inv.svar;spaValg=inv.svar_spa||null;if(inv.svar==='ja'&&inv.svar_antal!=null)s.value=String(Math.max(1,inv.svar_antal));$('#note').value=inv.svar_note||'';tak()}
  knapper()}
-function knapper(){$('#ja').classList.toggle('on',valg==='ja');$('#nej').classList.toggle('on',valg==='nej');$('#jaflt').hidden=valg!=='ja';
+function knapper(){if(PM){$('#jaflt').hidden=true;return}$('#ja').classList.toggle('on',valg==='ja');$('#nej').classList.toggle('on',valg==='nej');$('#jaflt').hidden=valg!=='ja';
  $('#spa-ja').classList.toggle('on',spaValg==='ja');$('#spa-nej').classList.toggle('on',spaValg==='nej')}
 function tak(){const en=ene();$('#rsvp').hidden=true;$('#tak').hidden=false;
+ if(PM){const ja=PL().filter(p=>ps[p.id]?.kommer),sp=PL().filter(p=>ps[p.id]?.kommer&&ps[p.id]?.spa);
+  if(ja.length){$('#tak-h').textContent='Tak! Vi glæder os.';$('#tak-p').textContent=(PL().length===1?'Vi ses den 28. august':'Vi glæder os til at se '+ogL(ja.map(p=>p.navn))+' den 28. august')+(sp.length?(PL().length===1?' og på spa søndag.':', og '+ogL(sp.map(p=>p.navn))+' på spa søndag.'):'.')}
+  else{$('#tak-h').textContent='Tak for svaret';$('#tak-p').textContent=(en?'Du':'I')+' bliver savnet. Vi skåler for '+(en?'dig':'jer')+'.'}return}
  if(valg==='ja'){$('#tak-h').textContent='Tak! Vi glæder os.';$('#tak-p').textContent='Vi ses den 28. august'+(inv.spa&&spaValg==='ja'?' og på spa søndag.':'.')}
  else{$('#tak-h').textContent='Tak for svaret';$('#tak-p').textContent=(en?'Du':'I')+' bliver savnet. Vi skåler for '+(en?'dig':'jer')+'.'}}
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const pid=b.closest('.pp')?.dataset.pid;if(!pid)return;const a=ps[pid]||(ps[pid]={});
+ if(b.dataset.v){a.kommer=b.dataset.v==='ja';if(!a.kommer)delete a.spa}else if(b.dataset.s){a.spa=b.dataset.s==='ja'}$('#err').textContent='';visP()});
 $('#ja').addEventListener('click',()=>{valg='ja';knapper()});
 $('#nej').addEventListener('click',()=>{valg='nej';knapper()});
 $('#spa-ja').addEventListener('click',()=>{spaValg='ja';knapper()});
 $('#spa-nej').addEventListener('click',()=>{spaValg='nej';knapper()});
-$('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#rsvp').hidden=false;knapper()});
+$('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#rsvp').hidden=false;if(PM)visP();knapper()});
 $('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent='';
+ if(PM){const mangler=PL().filter(p=>typeof ps[p.id]?.kommer!=='boolean');if(mangler.length){e.textContent='Svar for '+ogL(mangler.map(p=>p.navn))+'.';return}
+  const spm=PL().filter(p=>p.spa&&ps[p.id].kommer&&typeof ps[p.id].spa!=='boolean');if(spm.length){e.textContent='Svar på spa for '+ogL(spm.map(p=>p.navn))+'.';return}
+  const body={};PL().forEach(p=>{body[p.id]={kommer:ps[p.id].kommer,spa:!!ps[p.id].spa}});const b=$('#send');b.disabled=true;
+  try{const j=await rpc('b_svar',{token:tok,svar:null,antal:null,note:$('#note').value.trim(),spa:null,personer:body});if(!j||!j.ok){e.textContent='Linket virker ikke længere. Skriv til os.';return}
+   inv.svar=Object.values(body).some(v=>v.kommer)?'ja':'nej';tak()}catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}return}
  if(!valg){e.textContent='Vælg først, om '+(ene()?'du':'I')+' kommer.';return}
  if(valg==='ja'&&inv.spa&&!spaValg){e.textContent='Svar også på spa søndag.';return}
  const b=$('#send');b.disabled=true;
