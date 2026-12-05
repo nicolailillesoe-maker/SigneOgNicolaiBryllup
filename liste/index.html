@@ -15,6 +15,7 @@
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--plum);font:17px/1.45 var(--serif);overflow-x:clip;padding:10px}
 .frame{background:var(--paper);padding:10px;max-width:760px;margin:0 auto;min-height:calc(100svh - 20px)}
+@media(min-width:1000px){.frame{max-width:1200px}}
 .inner{border:1px solid var(--rose);min-height:calc(100svh - 40px);padding:16px 14px 28px}
 h1,h2,h3{margin:0;font-weight:600;line-height:1.1;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -33,10 +34,15 @@ em.c-s,em.c-n,em.c-f{display:inline-block;width:7px;height:7px;border-radius:50%
 .kaede ellipse:nth-of-type(3n){animation-delay:-2s;animation-duration:2.4s}
 @keyframes glim{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.kaede ellipse{animation:none}}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:0 0 6px;font-family:"DM Sans",system-ui,sans-serif}
+.menu a{min-height:40px;display:inline-flex;align-items:center;padding:0 2px;border-bottom:1px solid transparent;color:#7A5A63;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.menu a:hover{color:#5B2A40}
+.menu a[aria-current=page]{color:#5B2A40;border-bottom-color:#E9B96E}
 </style>
 </head>
 <body>
 <div class="frame"><div class="inner">
+  <nav class="menu" aria-label="Menu"><a href="../">Forside</a><a href="../save-the-date/">Save the date</a><a href="../liste/" aria-current="page">Til brudeparret</a></nav>
 
 <style>
 .top{display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -122,6 +128,7 @@ main{padding:16px 0 10px}
     <select id="fst" aria-label="Status"><option value="alle">Alle status</option><option value="liste">På listen</option><option value="inviteret">Inviteret</option><option value="kommer">Kommer</option><option value="afbud">Afbud</option></select>
     <select id="fsd" aria-label="Side"><option value="alle">Begge sider</option><option value="Signe">Signes side</option><option value="Nicolai">Nicolais side</option><option value="Fælles">Fælles</option></select>
     <button class="btn ghost" id="cp">Kopiér til Excel</button>
+    <span class="seg" role="group" aria-label="Visning"><button type="button" id="vis-kort" aria-pressed="true">Kort</button><button type="button" id="vis-gitter" aria-pressed="false">Gitter</button></span>
   </div>
   <style>
   .grp{margin-top:20px}
@@ -147,6 +154,31 @@ main{padding:16px 0 10px}
   .g[data-st=afbud] .st{border-style:dashed}
   .g[data-st=afbud]{opacity:.6}.g[data-st=afbud] .nm{text-decoration:line-through}
   .tier{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--gold);padding:1px 7px;margin-left:8px;vertical-align:4px;color:var(--rust)}
+  .seg{display:inline-flex;margin-left:auto;border:1px solid var(--rose);border-radius:2px}
+  .seg button{min-height:44px;padding:0 16px;border:0;background:transparent;font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);cursor:pointer}
+  .seg button+button{border-left:1px solid var(--rose)}
+  .seg button[aria-pressed=true]{background:var(--plum);color:var(--paper)}
+  .sides{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 28px}
+  @media(min-width:1000px){.sides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .sh{margin:22px 0 0;padding:8px 0 6px;border-bottom:2px solid var(--gold);display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:30px;font-weight:600}
+  .sh em{flex:none;margin:0 8px 0 0;vertical-align:6px}
+  .sh small{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--rust)}
+  .gw{overflow-x:auto;margin-top:12px;border:1px solid var(--rose);background:var(--card)}
+  .gt{border-collapse:collapse;width:100%;min-width:1060px;font-family:var(--sans);font-size:14px}
+  .gt th{position:sticky;top:0;background:var(--paper);text-align:left;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust);padding:8px 6px;border-bottom:1px solid var(--rose);white-space:nowrap}
+  .gt td{border-bottom:1px solid var(--line);padding:2px 3px;vertical-align:middle}
+  .gt tr.g{display:table-row;padding:0}
+  .gt tr[data-st=afbud]{opacity:.6}
+  .gt input,.gt select{width:100%;min-height:36px;border:1px solid transparent;border-radius:2px;background:transparent;padding:0 6px;font:inherit;color:var(--plum)}
+  .gt input:hover,.gt select:hover{border-color:var(--line)}
+  .gt input:focus,.gt select:focus{border-color:var(--gold);background:#fff;outline:none}
+  .gt input[type=number]{width:58px;text-align:center}
+  .gt input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--plum);display:block;margin:0 auto}
+  .gt .c-nm input{font-family:var(--serif);font-size:18px;font-weight:600;min-width:200px}
+  .gt td:nth-child(2) select{min-width:96px}.gt td:nth-child(8) select{min-width:118px}.gt td:nth-child(9) select{min-width:56px}
+  .gt .c-gr input{min-width:140px}.gt .c-nt input{min-width:200px}
+  .gt td.c{text-align:center}
+  .gt .lk{white-space:nowrap}
   .empty{text-align:center;padding:30px 16px;color:var(--mut);border:1px dashed var(--rose);font-style:italic;font-size:19px}
   </style>
   <div class="list" id="glist"></div>
@@ -175,12 +207,16 @@ main{padding:16px 0 10px}
   .chip small{flex:none;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--rust)}
   .chip:hover{border-color:var(--gold)}
   #kout .chip{background:transparent;font-weight:400}
+  .chip{cursor:grab}.chip.drag{opacity:.4}
+  .col.over{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);background:#FBF3E4}
+  .khint{margin:0 0 12px;text-align:center;font-family:var(--sans);font-size:12px;color:var(--mut)}
   .kempty{margin:10px 0 0;text-align:center;font-style:italic;color:var(--mut);font-size:15px}
   </style>
   <div class="km" id="km"><div class="km-top"><b id="kn">0</b><span>af 50 i kirken</span></div><div class="track"><i id="kb" style="width:0"></i></div><p id="kmsg"></p></div>
+  <p class="khint w">Træk en gæst over i den anden kolonne, eller klik på den.</p>
   <div class="cols">
-    <div class="col"><h3>I kirken<small id="kin-n"></small></h3><div id="kin"></div></div>
-    <div class="col"><h3>Kun reception<small id="kout-n"></small></h3><div id="kout"></div></div>
+    <div class="col" data-kirke="ja"><h3>I kirken<small id="kin-n"></small></h3><div id="kin"></div></div>
+    <div class="col" data-kirke="nej"><h3>Kun reception<small id="kout-n"></small></h3><div id="kout"></div></div>
   </div>
 </section>
 
@@ -299,6 +335,7 @@ let guests=[],tasks=[],ro=false,gOK=false,tOK=false,editG=null,editT=null;
 const bar=o=>{const c={...o};delete c.id;return c};
 const num=v=>Math.max(0,parseInt(v,10)||0);
 const pers=g=>num(g.adults)+num(g.kids);
+const pp=n=>n+(n===1?' person':' personer');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return new Date(y||2027,(m||1)-1,d||1)};
 
@@ -315,6 +352,7 @@ const msg=t=>{$('#msg').textContent=t||''};
 
 /* gæster */
 const flt={q:'',st:'alle',sd:'alle'};
+let skipListe=false,visning='kort';try{visning=localStorage.getItem('bryllup-visning')==='gitter'?'gitter':'kort'}catch{}
 function renderG(){
  const live=guests.filter(g=>g.status!=='afbud');
  const sum=(a)=>a.reduce((s,g)=>s+pers(g),0);
@@ -337,10 +375,23 @@ function renderG(){
  const row=g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
   return `<div class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="r1"><em class="c-${sk}" title="${esc(SIDE[g.side]||g.side||'')}"></em><button class="ed nm" aria-label="Ret ${esc(g.name)}">${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</button><select class="st" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(ST).map(([v,l])=>`<option value="${v}" ${g.status===v?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class="r2">${step(g,'adults','Voksne')}${step(g,'kids','Børn')}<label class="tg"><input type="checkbox" class="ck" data-f="church" ${g.church!==false?'checked':''} ${ro?'disabled':''}> Kirke</label><label class="tg"><input type="checkbox" class="ck" data-f="spa" ${g.spa?'checked':''} ${ro?'disabled':''}> Spa</label><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link · ${ver(g)}</button>${g.svar?`<span class="tag">${g.svar==='ja'?'Svar: kommer':'Svar: afbud'}</span>`:''}</div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
- $('#glist').innerHTML=rows.length?keys.map(k=>{const gs=rows.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)||String(x.name).localeCompare(String(y.name),'da'));
-  const lv=gs.filter(g=>g.status!=='afbud');
-  return `<section class="grp"><h3 class="gh">${esc(k)}<small>${sum(lv)} personer · ${sum(lv.filter(g=>g.church!==false))} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')
-  :`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;
+ if(!rows.length){skipListe=false;$('#glist').innerHTML=`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;return}
+ if(visning==='gitter'&&skipListe){skipListe=false;return}
+ const ae=document.activeElement;if(visning==='gitter'&&ae&&$('#glist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName))return;
+ const sortG=gs=>gs.sort((x,y)=>{const a=ORD.indexOf(gk(x)),b=ORD.indexOf(gk(y));return (a<0?99:a)-(b<0?99:b)||gk(x).localeCompare(gk(y),'da')||(x.created||0)-(y.created||0)||String(x.name).localeCompare(String(y.name),'da')});
+ if(visning==='gitter'){
+  const opt=(o,v)=>Object.entries(o).map(([k,l])=>`<option value="${esc(k)}" ${v===k?'selected':''}>${esc(l)}</option>`).join('');
+  const dis=ro?'disabled':'';
+  const tr=g=>`<tr class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><td class="c-nm"><input data-col="name" value="${esc(g.name)}" aria-label="Navn" ${dis}></td><td><select data-col="side" aria-label="Side" ${dis}>${opt({Signe:'Signe',Nicolai:'Nicolai','Fælles':'Fælles'},g.side)}</select></td><td class="c-gr"><input data-col="group" list="groups" value="${esc(g.group||'')}" aria-label="Gruppe" ${dis}></td><td class="c"><input type="number" min="0" max="20" data-col="adults" value="${num(g.adults)}" aria-label="Voksne" ${dis}></td><td class="c"><input type="number" min="0" max="20" data-col="kids" value="${num(g.kids)}" aria-label="Børn" ${dis}></td><td class="c"><input type="checkbox" data-col="church" ${g.church!==false?'checked':''} aria-label="Kirke" ${dis}></td><td class="c"><input type="checkbox" data-col="spa" ${g.spa?'checked':''} aria-label="Spa" ${dis}></td><td><select data-col="status" aria-label="Status" ${dis}>${opt(ST,g.status)}</select></td><td><select data-col="tier" aria-label="Liste" ${dis}>${opt({A:'A',B:'B'},g.tier||'A')}</select></td><td class="c-nt"><input data-col="note" value="${esc(g.note||'')}" aria-label="Note" ${dis}></td><td><button class="lk w">Link · ${ver(g)}</button></td></tr>`;
+  $('#glist').innerHTML=`<div class="gw"><table class="gt"><thead><tr><th>Navn</th><th>Side</th><th>Gruppe</th><th>Voksne</th><th>Børn</th><th>Kirke</th><th>Spa</th><th>Status</th><th>Liste</th><th>Note</th><th>Invitation</th></tr></thead><tbody>${sortG(rows.slice()).map(tr).join('')}</tbody></table></div>`;
+  return}
+ const grupper=list=>{const ks=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
+  return ks.map(k=>{const gs=list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)||String(x.name).localeCompare(String(y.name),'da'));
+   const lv=gs.filter(g=>g.status!=='afbud');
+   return `<section class="grp"><h3 class="gh">${esc(k)}<small>${pp(sum(lv))} · ${sum(lv.filter(g=>g.church!==false))} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')};
+ const side=(navn,sk,list)=>list.length?`<div class="side"><h2 class="sh"><span><em class="c-${sk}"></em>${navn}</span><small>${pp(sum(list.filter(g=>g.status!=='afbud')))}</small></h2>${grupper(list)}</div>`:'';
+ const sg=rows.filter(g=>g.side==='Signe'),ng=rows.filter(g=>g.side==='Nicolai'),fg=rows.filter(g=>g.side!=='Signe'&&g.side!=='Nicolai');
+ $('#glist').innerHTML=`<div class="sides">${side('Signes gæster','s',sg)}${side('Nicolais gæster','n',ng)}</div>${side('Fælles','f',fg)}`;
 }
 const CAP=50;
 const ver=g=>g.spa?'A':g.church!==false?'B':'C';
@@ -372,22 +423,41 @@ function renderK(){
  $('#kn').textContent=n;$('#t-kn').textContent=gOK?n+'/'+CAP:'';$('#kb').style.width=Math.min(100,n/CAP*100)+'%';
  $('#km').classList.toggle('over',n>CAP);
  $('#kmsg').textContent=n>CAP?`${n-CAP} for mange – tryk på en gæst for at flytte den til receptionen`:n===CAP?'Fuldt hus':`${CAP-n} ${CAP-n===1?'plads':'pladser'} tilbage`;
- $('#kin-n').textContent=sum(inn)+' personer';$('#kout-n').textContent=sum(out)+' personer';
+ $('#kin-n').textContent=pp(sum(inn));$('#kout-n').textContent=pp(sum(out));
  const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Børn'];
  const gk=g=>(g.group||'').trim()||'Uden gruppe';
  const col=list=>{if(!list.length)return '<p class="kempty">Ingen her</p>';
   const keys=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
   return keys.map(k=>`<div class="kg"><h4>${esc(k)}</h4>${list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)).map(g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
-   return `<button class="chip" data-id="${esc(g.id)}" aria-label="${esc(g.name)}, ${pers(g)} – flyt"><em class="c-${sk}"></em><span>${esc(g.name)}</span><small>${pers(g)}</small></button>`}).join('')}</div>`).join('')};
+   return `<button class="chip" draggable="${ro?'false':'true'}" data-id="${esc(g.id)}" aria-label="${esc(g.name)}, ${pers(g)} – flyt"><em class="c-${sk}"></em><span>${esc(g.name)}</span><small>${pers(g)}</small></button>`}).join('')}</div>`).join('')};
  $('#kin').innerHTML=gOK?col(inn):'';$('#kout').innerHTML=gOK?col(out):'';
 }
+{const cols=document.querySelector('#v-k .cols');let trukket=null;
+ cols.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c||ro){e.preventDefault();return}trukket=c.dataset.id;c.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',trukket)}catch{}});
+ cols.addEventListener('dragend',e=>{e.target.closest?.('.chip')?.classList.remove('drag');cols.querySelectorAll('.col.over').forEach(c=>c.classList.remove('over'));trukket=null});
+ cols.addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col||!trukket)return;e.preventDefault();e.dataTransfer.dropEffect='move';cols.querySelectorAll('.col').forEach(c=>c.classList.toggle('over',c===col))});
+ cols.addEventListener('dragleave',e=>{const col=e.target.closest('.col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('over')});
+ cols.addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col)return;e.preventDefault();col.classList.remove('over');
+  const id=trukket||e.dataTransfer.getData('text/plain');const g=guests.find(x=>x.id===id);trukket=null;if(!g||ro)return;
+  const ny=col.dataset.kirke==='ja';if((g.church!==false)===ny)return;g.church=ny;renderG();gem('gaester',g.id,bar(g))});}
 document.querySelector('#v-k .cols').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||ro)return;const g=guests.find(x=>x.id===b.dataset.id);if(!g)return;
  g.church=g.church===false;renderG();gem('gaester',g.id,bar(g))});
 $('#q').addEventListener('input',e=>{flt.q=e.target.value;renderG()});
 $('#fst').addEventListener('change',e=>{flt.st=e.target.value;renderG()});
 $('#fsd').addEventListener('change',e=>{flt.sd=e.target.value;renderG()});
+function saetVisning(v){visning=v;try{localStorage.setItem('bryllup-visning',v)}catch{}$('#vis-kort').setAttribute('aria-pressed',v==='kort');$('#vis-gitter').setAttribute('aria-pressed',v==='gitter');renderG()}
+$('#vis-kort').addEventListener('click',()=>saetVisning('kort'));$('#vis-gitter').addEventListener('click',()=>saetVisning('gitter'));
+$('#vis-kort').setAttribute('aria-pressed',visning==='kort');$('#vis-gitter').setAttribute('aria-pressed',visning==='gitter');
 const gOf=el=>guests.find(x=>x.id===el.closest('.g')?.dataset.id);
 $('#glist').addEventListener('change',e=>{const el=e.target,g=gOf(el);if(!g)return;
+ if(el.dataset.col){const c=el.dataset.col;
+  if(c==='name'){const v=el.value.trim();if(!v){el.value=g.name;return}g.name=v.slice(0,120)}
+  else if(c==='adults'||c==='kids'){g[c]=Math.min(20,num(el.value));el.value=g[c]}
+  else if(c==='church'||c==='spa')g[c]=el.checked;
+  else if(c==='note'||c==='group')g[c]=el.value.trim().slice(0,c==='note'?500:60);
+  else g[c]=el.value;
+  const tr=el.closest('tr');if(tr){tr.dataset.st=g.status;const lk=tr.querySelector('.lk');if(lk)lk.textContent='Link · '+ver(g)}
+  skipListe=true;renderG();gem('gaester',g.id,bar(g));return}
  if(el.classList.contains('st'))g.status=el.value;else if(el.classList.contains('ck'))g[el.dataset.f]=el.checked;else return;
  renderG();gem('gaester',g.id,bar(g))});
 $('#glist').addEventListener('click',e=>{const b=e.target.closest('.ed,.step,.lk');if(!b)return;const g=gOf(b);if(!g)return;

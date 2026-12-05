@@ -51,10 +51,15 @@ h1{font:400 clamp(48px,13vw,70px)/1.1 "Pinyon Script",cursive;margin:0}
 .kaede ellipse:nth-of-type(3n){animation-delay:-2s;animation-duration:2.4s}
 @keyframes glim{0%,100%{opacity:1}50%{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.kaede ellipse{animation:none}}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;margin:0 0 6px;font-family:"DM Sans",system-ui,sans-serif}
+.menu a{min-height:40px;display:inline-flex;align-items:center;padding:0 2px;border-bottom:1px solid transparent;color:#7A5A63;text-decoration:none;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.menu a:hover{color:#5B2A40}
+.menu a[aria-current=page]{color:#5B2A40;border-bottom-color:#E9B96E}
 </style>
 </head>
 <body>
 <div class="frame"><main class="inner">
+  <nav class="menu" aria-label="Menu"><a href="./" aria-current="page">Forside</a><a href="save-the-date/">Save the date</a><a href="liste/">Til brudeparret</a></nav>
   <svg class="kaede" viewBox="40 50 400 190" width="290" aria-hidden="true"><path d="M40 120Q240 200 440 120" fill="none" stroke="#5B2A40" stroke-width="1.2"/><g fill="#E9B96E"><ellipse cx="80" cy="150.4" rx="5" ry="7"/><ellipse cx="160" cy="169.6" rx="5" ry="7"/><ellipse cx="240" cy="176" rx="5" ry="7"/><ellipse cx="320" cy="169.6" rx="5" ry="7"/><ellipse cx="400" cy="150.4" rx="5" ry="7"/></g><g fill="#D4A59A"><ellipse cx="120" cy="161.6" rx="5" ry="7"/><ellipse cx="200" cy="174.4" rx="5" ry="7"/><ellipse cx="280" cy="174.4" rx="5" ry="7"/><ellipse cx="360" cy="161.6" rx="5" ry="7"/></g><path transform="translate(60 70) scale(1.4)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(420 75) scale(1.1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/><path transform="translate(240 64) scale(0.9)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(95 215) scale(0.8)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(390 225) scale(1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/></svg>
   <h1>Nicolai &amp; Signe</h1>
   <p class="d">28 · 08 · 2027</p>
