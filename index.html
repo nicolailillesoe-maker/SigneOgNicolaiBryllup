@@ -154,9 +154,10 @@ function hvad(p){return [p.kirke?'Vielse':'',  'fest', p.spa?'spa søndag':''].f
 function program(){const box=$('#prog-l');box.innerHTML='';const pl=PL();if(!PM){$('#prog').hidden=true;return}
  const ja=pl.filter(p=>ps[p.id]?.kommer);if(!ja.length){$('#prog').hidden=true;return}
  const kir=ja.filter(p=>p.kirke),spa=ja.filter(p=>p.spa&&ps[p.id]?.spa),en=pl.length===1;
+ const opdelt=new Set(pl.map(p=>{const a=ps[p.id]||{};return [!!p.kirke,!!p.spa,!!a.kommer,a.spa===true].join()})).size>1;
  $('#prog-h').textContent=en?'Dit program':'Program for '+ogL(ja.map(p=>p.navn));
- const pt=(t,h,sub,navne)=>{const d=el('div','pt');d.append(el('b',null,t));const x=el('div',null,h);x.append(el('small',null,sub));if(navne&&!en){const w=el('div','who');navne.forEach(n=>w.append(el('span',null,n)));x.append(w)}d.append(x);return d};
- if(!en){const harSpa=pl.some(p=>p.spa),t=el('table','hvem');const hr=el('tr');['','Vielse','Fest',...(harSpa?['Spa']:[])].forEach(h=>hr.append(el('th',null,h)));t.append(hr);
+ const pt=(t,h,sub,navne)=>{const d=el('div','pt');d.append(el('b',null,t));const x=el('div',null,h);x.append(el('small',null,sub));if(navne&&opdelt){const w=el('div','who');navne.forEach(n=>w.append(el('span',null,n)));x.append(w)}d.append(x);return d};
+ if(opdelt){const harSpa=pl.some(p=>p.spa),t=el('table','hvem');const hr=el('tr');['','Vielse','Fest',...(harSpa?['Spa']:[])].forEach(h=>hr.append(el('th',null,h)));t.append(hr);
   pl.forEach(p=>{const r=el('tr'),a=ps[p.id]||{};r.append(el('td','hn',p.navn));
    if(!a.kommer){const c=el('td','nej','Kommer ikke');c.colSpan=harSpa?3:2;r.append(c)}
    else{const v=(ok,tx)=>el('td',ok?'ja':'nej',tx||(ok?'✓':'–'));r.append(v(p.kirke),v(true));if(harSpa)r.append(p.spa?(a.spa?v(true):v(false,'Nej tak')):v(false))}
@@ -181,7 +182,7 @@ function vis(){
  $('#hi').textContent='Kære '+inv.name;
  const b=$('#blocks');b.innerHTML='';
  if(inv.church){b.classList.add('two');b.append(blk('Vielse',[VIELSE_KL||'Tidspunkt følger','Tiny Church','Nordhavn']),blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
- else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']),el('p','txt','Vi bliver viet i en lille kreds i Tiny Church og glæder os til at fejre det med '+(en?'dig':'jer')+' på Nordhus fra kl. 16.'))}
+ else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
  PM=PL().length>0;
  if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length;
   const kn=PL().filter(p=>p.kirke),sn=PL().filter(p=>p.spa),alle=PL().length;
