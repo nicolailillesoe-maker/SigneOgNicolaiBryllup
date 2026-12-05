@@ -99,7 +99,6 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <div class="blocks" id="blocks"></div>
     <div class="spa" id="spa" hidden><div class="blk"><h2>Søndag 29. august · Spa i Sverige</h2><p>Dagen efter tager vi den nærmeste familie med på spa med overnatning og middag om aftenen.</p></div></div>
     <p class="txt">Vi fejrer dagen med bobler, canapéer og god musik, på benene og i godt selskab. Kom og bliv hele aftenen.</p>
-    <p class="txt" id="voksne" style="margin-top:8px;font-style:italic;color:var(--mut)">Dagen er for de voksne. Kun vores egne børn er med.</p>
 
     <div class="rsvp" id="rsvp">
       <h2 id="rq">Kan I komme?</h2>
@@ -169,7 +168,7 @@ function vis(){
  else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']),el('p','txt','Vi bliver viet i en lille kreds i Tiny Church og glæder os til at fejre det med '+(en?'dig':'jer')+' på Nordhus fra kl. 16.'))}
  PM=PL().length>0;
  if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
- $('#spa').hidden=!inv.spa;$('#voksne').hidden=(inv.kids||0)>0;
+ $('#spa').hidden=!inv.spa;
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
  $('#ja').textContent=en?'Jeg kommer':'Vi kommer';$('#nej').textContent=en?'Jeg kan desværre ikke':'Vi kan desværre ikke';
  const s=$('#antal');s.innerHTML='';for(let i=1;i<=Math.max(1,n);i++)s.append(new Option(i===1?'1 person':i+' personer',String(i)));s.value=String(Math.max(1,n));
