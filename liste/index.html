@@ -281,7 +281,7 @@ dialog h3{font-size:30px}
   <p class="err" id="k-msg"></p>
   <div class="btns"><button type="button" class="btn ghost" data-close>Annullér</button><button class="btn">Skift</button></div>
 </form></dialog>
-<datalist id="groups"><option value="Nærmeste familie"><option value="Nærmeste venner"><option value="Familie"><option value="Skivenner"><option value="Venner"><option value="Uddannelsen"><option value="Mødregruppen"><option value="Kolleger"></datalist>
+<datalist id="groups"><option value="Nærmeste familie"><option value="Nærmeste venner"><option value="Familie"><option value="Skivenner"><option value="Venner"><option value="Uddannelsen"><option value="Mødregruppen"><option value="Kolleger"><option value="Børn"></datalist>
 
 <script>
 {
@@ -324,7 +324,7 @@ function renderG(){
  const rows=guests.filter(g=>(flt.st==='alle'||g.status===flt.st)&&(flt.sd==='alle'||g.side===flt.sd)&&(!q||[g.name,g.group,g.note,g.contact].join(' ').toLowerCase().includes(q)))
   .sort((a,b)=>String(a.name).localeCompare(String(b.name),'da'));
  if(!gOK){$('#glist').innerHTML='';return}
- const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Naboer','Tennis'];
+ const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Naboer','Tennis','Børn'];
  const gk=g=>(g.group||'').trim()||'Uden gruppe';
  const keys=[...new Set(rows.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
  const step=(g,f,lbl)=>`<span class="pm"><span class="lbl">${lbl}</span><button class="step w" data-f="${f}" data-d="-1" aria-label="Færre ${lbl.toLowerCase()} – ${esc(g.name)}">−</button><b>${num(g[f])}</b><button class="step w" data-f="${f}" data-d="1" aria-label="Flere ${lbl.toLowerCase()} – ${esc(g.name)}">+</button></span>`;
@@ -367,7 +367,7 @@ function renderK(){
  $('#km').classList.toggle('over',n>CAP);
  $('#kmsg').textContent=n>CAP?`${n-CAP} for mange – tryk på en gæst for at flytte den til receptionen`:n===CAP?'Fuldt hus':`${CAP-n} ${CAP-n===1?'plads':'pladser'} tilbage`;
  $('#kin-n').textContent=sum(inn)+' personer';$('#kout-n').textContent=sum(out)+' personer';
- const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger'];
+ const ORD=['Nærmeste familie','Nærmeste venner','Familie','Skivenner','Venner','Uddannelsen','Mødregruppen','Kolleger','Børn'];
  const gk=g=>(g.group||'').trim()||'Uden gruppe';
  const col=list=>{if(!list.length)return '<p class="kempty">Ingen her</p>';
   const keys=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
