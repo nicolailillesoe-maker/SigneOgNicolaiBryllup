@@ -48,6 +48,14 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
 .pp .btn{min-height:44px;font-size:13px}
 .pp .spq{margin-top:8px}
 .pp .spq p{margin:0 0 4px;font:600 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.prog{width:100%;max-width:420px;margin:22px auto 0;border-top:1px solid var(--rose);padding-top:18px;text-align:left}
+.prog h2{margin:0 0 6px;text-align:center;font-size:26px;font-weight:600}
+.prog .dg{margin:12px 0 2px;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+.prog .pt{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.prog .pt b{flex:none;width:76px;font:600 12px var(--sans);letter-spacing:.06em;color:var(--plum);padding-top:4px}
+.prog .pt div{flex:1;font-size:19px;line-height:1.3}
+.prog .pt small{display:block;font-style:italic;font-size:16px;color:var(--mut)}
+.prog .btn.main{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:16px}
 .err{color:var(--rust);font-style:italic;min-height:1.3em;margin:10px 0 0}
 .tak{margin:26px auto 0;max-width:420px;border:1px solid var(--gold);padding:18px}
 .tak p{margin:0}.tak .big{font-size:26px;font-weight:600;margin-bottom:4px}
@@ -102,6 +110,12 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
       <button class="btn main" id="send" type="button">Send svar</button>
     </div>
     <div class="tak" id="tak" hidden><p class="big" id="tak-h"></p><p id="tak-p"></p><button class="link" id="ret" type="button">Ret svar</button></div>
+    <section class="prog" id="prog" hidden aria-label="Jeres program">
+      <h2 id="prog-h">Jeres program</h2>
+      <div id="prog-l"></div>
+      <a class="btn main" id="kal" download="bryllup-nicolai-og-signe.ics" href="#">Læg i kalenderen</a>
+      <p class="fr" style="margin-top:10px">Svarfrist 1. juni 2027 – indtil da kan svaret rettes her.</p>
+    </section>
   </section>
 
   <section id="fejl" hidden><p class="lead" style="margin-top:20px">Linket virker desværre ikke.</p><p class="txt">Skriv til Nicolai eller Signe, så sender vi et nyt.</p></section>
@@ -122,6 +136,20 @@ const ene=()=>((inv.adults||0)+(inv.kids||0))<=1;
 const PL=()=>Array.isArray(inv.personer)?inv.personer:[];
 const ogL=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
 function hvad(p){return [p.kirke?'Vielse':'',  'fest', p.spa?'spa søndag':''].filter(Boolean).join(' · ')}
+function program(){const box=$('#prog-l');box.innerHTML='';const pl=PL();if(!PM){$('#prog').hidden=true;return}
+ const ja=pl.filter(p=>ps[p.id]?.kommer);if(!ja.length){$('#prog').hidden=true;return}
+ const kir=ja.filter(p=>p.kirke),spa=ja.filter(p=>p.spa&&ps[p.id]?.spa),en=pl.length===1;
+ $('#prog-h').textContent=en?'Dit program':'Jeres program';
+ const pt=(t,h,sub,navne)=>{const d=el('div','pt');d.append(el('b',null,t));const x=el('div',null,h);x.append(el('small',null,sub+(navne&&!en?' · '+ogL(navne):'')));d.append(x);return d};
+ box.append(el('p','dg','Lørdag 28. august'));
+ if(kir.length)box.append(pt(VIELSE_KL||'Følger','Vielse','Tiny Church, Nordhavn',kir.map(p=>p.navn)));
+ box.append(pt('16–22','Fest','Nordhus, Århusgade 124A',ja.map(p=>p.navn)));
+ if(spa.length){box.append(el('p','dg','Søndag 29. august'));box.append(pt('Hele dagen','Spa i Sverige','Overnatning og middag om aftenen',spa.map(p=>p.navn)))}
+ const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
+ const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Nicolai & Signes bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+'Fest på Nordhus kl. 16–22. signeognicolai.dk','END:VEVENT']];
+ if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa i Sverige med Nicolai & Signe','END:VEVENT']);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//signeognicolai.dk//DA','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n');
+ $('#kal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#prog').hidden=false}
 function visP(){const box=$('#plist');box.innerHTML='';
  PL().forEach(p=>{const a=ps[p.id]||{};const d=el('div','pp');d.dataset.pid=p.id;
   d.append(el('div','pn',p.navn));const i=el('p','pi',hvad(p));d.append(i);
@@ -146,7 +174,7 @@ function vis(){
  knapper()}
 function knapper(){if(PM){$('#jaflt').hidden=true;return}$('#ja').classList.toggle('on',valg==='ja');$('#nej').classList.toggle('on',valg==='nej');$('#jaflt').hidden=valg!=='ja';
  $('#spa-ja').classList.toggle('on',spaValg==='ja');$('#spa-nej').classList.toggle('on',spaValg==='nej')}
-function tak(){const en=ene();$('#rsvp').hidden=true;$('#tak').hidden=false;
+function tak(){const en=ene();$('#rsvp').hidden=true;$('#tak').hidden=false;program();
  if(PM){const ja=PL().filter(p=>ps[p.id]?.kommer),sp=PL().filter(p=>ps[p.id]?.kommer&&ps[p.id]?.spa);
   if(ja.length){$('#tak-h').textContent='Tak! Vi glæder os.';$('#tak-p').textContent=(PL().length===1?'Vi ses den 28. august':'Vi glæder os til at se '+ogL(ja.map(p=>p.navn))+' den 28. august')+(sp.length?(PL().length===1?' og på spa søndag.':', og '+ogL(sp.map(p=>p.navn))+' på spa søndag.'):'.')}
   else{$('#tak-h').textContent='Tak for svaret';$('#tak-p').textContent=(en?'Du':'I')+' bliver savnet. Vi skåler for '+(en?'dig':'jer')+'.'}return}
@@ -158,7 +186,7 @@ $('#ja').addEventListener('click',()=>{valg='ja';knapper()});
 $('#nej').addEventListener('click',()=>{valg='nej';knapper()});
 $('#spa-ja').addEventListener('click',()=>{spaValg='ja';knapper()});
 $('#spa-nej').addEventListener('click',()=>{spaValg='nej';knapper()});
-$('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#rsvp').hidden=false;if(PM)visP();knapper()});
+$('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#prog').hidden=true;$('#rsvp').hidden=false;if(PM)visP();knapper()});
 $('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent='';
  if(PM){const mangler=PL().filter(p=>typeof ps[p.id]?.kommer!=='boolean');if(mangler.length){e.textContent='Svar for '+ogL(mangler.map(p=>p.navn))+'.';return}
   const spm=PL().filter(p=>p.spa&&ps[p.id].kommer&&typeof ps[p.id].spa!=='boolean');if(spm.length){e.textContent='Svar på spa for '+ogL(spm.map(p=>p.navn))+'.';return}

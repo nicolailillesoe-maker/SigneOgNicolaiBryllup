@@ -147,6 +147,12 @@ main{padding:16px 0 10px}
   .tg input{width:20px;height:20px;accent-color:var(--plum);margin:0}
   .lk{min-height:34px;border:1px solid var(--gold);background:transparent;border-radius:2px;padding:0 10px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--plum)}
   .lk.ok{background:var(--gold)}
+  .flow{list-style:none;margin:2px 0 4px;padding:0 0 0 15px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+  .flow li{border-top:3px solid var(--line);padding-top:3px;font-family:var(--sans);font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .flow li i{font-style:normal;font-weight:500;letter-spacing:0}
+  .flow li.done{border-top-color:var(--gold);opacity:1}
+  .flow li.cur{border-top-color:var(--plum);color:var(--plum);opacity:1}
+  .flow.af li.cur{border-top-color:var(--rust);color:var(--rust)}
   .pl{display:flex;flex-direction:column;gap:2px;padding-left:15px}
   .pr{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;border-top:1px dashed var(--line);padding:2px 0}
   .pr:first-child{border-top:0}
@@ -235,7 +241,10 @@ main{padding:16px 0 10px}
   <style>
   .stally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;text-align:center;border-top:1px solid var(--rose);border-bottom:1px solid var(--rose);margin-bottom:8px}
   @media(min-width:620px){.stally{grid-template-columns:repeat(4,minmax(0,1fr))}}
-  .stally div{padding:10px 4px;display:flex;flex-direction:column}
+  .stally div{padding:10px 4px;display:flex;flex-direction:column;position:relative}
+  .stally .ft+.ft:before{content:'→';position:absolute;left:-6px;top:38%;color:var(--gold);font-family:var(--sans);font-size:13px}
+  .stally .ftsv b{color:var(--plum)}
+  @media(max-width:619px){.stally .ft:nth-child(3):before{display:none}}
   .stally span{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
   .stally b{font-size:36px;font-weight:600;line-height:1.05}
   .stally small{font-size:14px;font-style:italic;color:var(--mut)}
@@ -393,9 +402,9 @@ function renderG(){
  const keys=[...new Set(rows.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
  const step=(g,f,lbl)=>`<span class="pm"><span class="lbl">${lbl}</span><button class="step w" data-f="${f}" data-d="-1" aria-label="Færre ${lbl.toLowerCase()} – ${esc(g.name)}">−</button><b>${num(g[f])}</b><button class="step w" data-f="${f}" data-d="1" aria-label="Flere ${lbl.toLowerCase()} – ${esc(g.name)}">+</button></span>`;
  const row=g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
-  return `<div class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="r1"><em class="c-${sk}" title="${esc(SIDE[g.side]||g.side||'')}"></em><button class="ed nm" aria-label="Ret ${esc(g.name)}">${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</button><select class="st" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(ST).map(([v,l])=>`<option value="${v}" ${g.status===v?'selected':''}>${l}</option>`).join('')}</select></div>
+  return `<div class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="r1"><em class="c-${sk}" title="${esc(SIDE[g.side]||g.side||'')}"></em><button class="ed nm" aria-label="Ret ${esc(g.name)}">${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</button></div>${flowHtml(g)}
   <div class="pl">${P(g).map(p=>{const v=svP(g,p);return `<div class="pr" data-pid="${esc(p.id)}"><span class="pn">${esc(p.navn)}${p.barn?'<small class="bt">barn</small>':''}${v?`<small class="sv ${v.kommer?'ja':'nej'}">${v.kommer?(v.spa?'Kommer · spa':'Kommer'):'Kommer ikke'}</small>`:''}</span><label class="tg"><input type="checkbox" class="pk" data-f="kirke" ${p.kirke?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} i kirken"> Kirke</label><label class="tg"><input type="checkbox" class="pk" data-f="spa" ${p.spa?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} til spa"> Spa</label></div>`}).join('')}</div>
-  <div class="r2"><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link · ${ver(g)}</button>${g.svar?`<span class="tag">${g.svar==='ja'?'Har svaret':'Svar: afbud'}</span>`:''}</div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
+  <div class="r2"><button class="lk w" aria-label="Send invitation til ${esc(g.name)}">${trin(g)>1?'Send igen':'Send invitation'} · ${ver(g)}</button></div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
  if(!rows.length){skipListe=false;$('#glist').innerHTML=`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;return}
  if(visning==='gitter'&&skipListe){skipListe=false;return}
  const ae=document.activeElement;if(visning==='gitter'&&ae&&$('#glist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName))return;
@@ -417,9 +426,17 @@ function renderG(){
 }
 const CAP=50;
 const ver=g=>nS(g)?'A':nK(g)?'B':'C';
+const TRIN=['Ikke sendt','Sendt','Åbnet','Svaret'];
+const trin=g=>g.svar||g.status==='kommer'||g.status==='afbud'?4:g.aabnet?3:g.status&&g.status!=='liste'?2:1;
+const dag=t=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(t||'');return m?Number(m[2])+'/'+Number(m[1]):''};
+const flowHtml=g=>{const t=trin(g),af=t===4&&(g.svar==='nej'||g.status==='afbud');return `<ol class="flow${af?' af':''}" aria-label="Status: ${TRIN[t-1]}">${TRIN.map((l,i)=>`<li class="${i+1<t?'done':i+1===t?'cur':''}">${i===3&&t===4?(af?'Afbud':'Svaret'):l}${i===2&&g.aabnet&&t>=3?' <i>'+dag(g.aabnet)+'</i>':''}${i===3&&t===4&&g.svar_tid?' <i>'+dag(g.svar_tid)+'</i>':''}</li>`).join('')}</ol>`};
 async function kopierLink(g,btn){try{const j=await rpc('b_link',{kode,rid:g.id});if(!j||!j.ok){logud('Koden er skiftet. Skriv den nye.');return}
- const url=new URL('../#'+j.token,location.href).href;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch{}
- if(btn){const t=btn.textContent;btn.textContent=ok?'Kopieret ✓':'Se link øverst';btn.classList.add('ok');setTimeout(()=>{btn.textContent=t;btn.classList.remove('ok')},2200)}
+ const url=new URL('../#'+j.token,location.href).href,en=pers(g)<=1;
+ const tekst=`Kære ${g.name}\n\nVi gifter os lørdag den 28. august 2027 og håber, at ${en?'du':'I'} vil fejre dagen med os 💛\n\nHer er ${en?'din':'jeres'} invitation – ${en?'du':'I'} kan også svare på siden:\n${url}\n\nKærlig hilsen\nNicolai & Signe`;
+ let ok=false,delt=false;
+ if(navigator.share){try{await navigator.share({title:'Invitation · Nicolai & Signe',text:tekst});ok=delt=true}catch(e){if(e&&e.name==='AbortError')return}}
+ if(!ok){try{await navigator.clipboard.writeText(tekst);ok=true}catch{}}
+ if(btn){const t=btn.textContent;btn.textContent=delt?'Sendt ✓':ok?'Tekst kopieret ✓':'Se link øverst';btn.classList.add('ok');setTimeout(()=>{btn.textContent=t;btn.classList.remove('ok')},2400)}
  if(!ok)msg('Invitationslink til '+g.name+': '+url);
  if(g.status==='liste'){g.status='inviteret';renderG();gem('gaester',g.id,bar(g))}}
  catch(e){msg('Kunne ikke lave linket lige nu – prøv igen om lidt.')}}
@@ -432,11 +449,12 @@ function renderS(){
  const kk=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.kirke).length,0);
  const ks=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.spa&&(g.svar_p?svP(g,p)?.spa:g.svar_spa!=='nej')).length,0);
  $('#t-sn').textContent=gOK&&guests.length?svarede+'/'+guests.length:'';
- $('#stally').innerHTML=`<div><span>Har svaret</span><b>${svarede}</b><small>af ${guests.length} invitationer</small></div><div><span>Kommer</span><b>${kp}</b><small>personer</small></div><div><span>Afbud</span><b>${af.length}</b><small>invitationer</small></div><div><span>Mangler svar</span><b>${mangler.length}</b><small>invitationer</small></div>`;
- $('#ssub').innerHTML=`Af dem, der kommer: <b>${kk}</b> i kirken · <b>${ks}</b> med til spa`;
+ const tc=[1,2,3,4].map(t=>guests.filter(g=>trin(g)===t).length);
+ $('#stally').innerHTML=TRIN.map((l,i)=>`<div class="ft${i===3?' ftsv':''}"><span>${l}</span><b>${tc[i]}</b><small>${tc[i]===1?'invitation':'invitationer'}</small></div>`).join('');
+ $('#ssub').innerHTML=`<b>${kp}</b> ${kp===1?'person':'personer'} kommer · <b>${af.length}</b> afbud<br>Af dem, der kommer: <b>${kk}</b> i kirken · <b>${ks}</b> med til spa`;
  const dato=t=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(t||'');return m?Number(m[2])+'/'+Number(m[1]):''};
  const sr=g=>{const ja=kommerP(g),nej=g.svar_p?P(g).filter(p=>svP(g,p)&&!svP(g,p).kommer):[];return `<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}<i class="sw">${g.status==='kommer'?esc(ogListe(ja.map(p=>p.navn)))+(nej.length?' · ikke '+esc(ogListe(nej.map(p=>p.navn))):''):''}</i></span><span class="m">${[g.status==='kommer'?pk(g)+' pers.':'',dato(g.svar_tid)].filter(Boolean).join(' · ')}</span></div>`};
- const srl=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><span class="m">${ver(g)} · ${g.status==='inviteret'?'inviteret':'ikke sendt'}</span><button class="lk w" aria-label="Kopiér invitationslink til ${esc(g.name)}">Link</button></div>`;
+ const srl=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><span class="m">${ver(g)} · ${TRIN[trin(g)-1].toLowerCase()}${trin(g)===3?' '+dag(g.aabnet):''}</span><button class="lk w" aria-label="Send invitation til ${esc(g.name)}">Send</button></div>`;
  const noter=guests.filter(g=>g.svar_note);
  const sek=(t,list,f,tom)=>`<div class="sl"><h3>${t}<small>${list.length}</small></h3>${list.length?list.map(f).join(''):`<p class="sempty">${tom}</p>`}</div>`;
  $('#slists').innerHTML=gOK?sek('Kommer',kom,sr,'Ingen har sagt ja endnu')+sek('Mangler svar',mangler,srl,'Alle har svaret 🎉')+sek('Afbud',af,sr,'Ingen afbud')+sek('Allergier og beskeder',noter,g=>`<div class="sn"><b>${esc(g.name)}:</b> <i>${esc(g.svar_note)}</i></div>`,'Ingen beskeder endnu'):'';
