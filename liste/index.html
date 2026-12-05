@@ -157,6 +157,7 @@ main{padding:16px 0 10px}
   .pr{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;border-top:1px dashed var(--line);padding:2px 0}
   .pr:first-child{border-top:0}
   .pn{flex:1 1 140px;font-size:18px;color:var(--plum);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .tag.nyt{border-color:var(--rust);color:var(--rust)}
   .bt,.sv{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rust)}
   .sv{border:1px solid var(--gold);padding:0 5px}.sv.nej{border-style:dashed;color:var(--mut)}
   .pr .tg{min-height:34px;font-family:var(--sans);font-size:13px}
@@ -390,6 +391,9 @@ function nyePersoner(g,voksne,boern){const gl=P(g),brugt=new Set(),ud=[];let i=1
   const stdK=gl.length?gl.some(p=>p.kirke):true;
   const tag=(navn,barn)=>{const f=gl.find(p=>!brugt.has(p.id)&&p.barn===barn&&p.navn.toLowerCase()===navn.toLowerCase());if(f){brugt.add(f.id);return {...f,navn}}return {id:nyId(),navn,barn,kirke:stdK,spa:false}};
   voksne.forEach(n=>ud.push(tag(n,false)));boern.forEach(n=>ud.push(tag(n,true)));g.personer=ud;return synk(g)}
+const nyt=g=>{if(!g.svar||!g.svar_p||typeof g.svar_p!=='object')return [];return P(g).filter(p=>{const v=g.svar_p[p.id];return !v||(v.kommer&&p.spa&&typeof v.spa!=='boolean')})};
+const afm=(g,p)=>{const v=g.svar_p&&typeof g.svar_p==='object'?g.svar_p[p.id]:null;return !!v&&v.kommer===false};
+const nKt=g=>P(g).filter(p=>p.kirke&&!afm(g,p)).length,nSt=g=>P(g).filter(p=>{const v=g.svar_p?.[p.id];return p.spa&&!afm(g,p)&&!(v&&v.spa===false)}).length;
 const svP=(g,p)=>g.svar_p&&typeof g.svar_p==='object'?g.svar_p[p.id]:null;
 const bn=g=>P(g).filter(p=>p.barn).map(p=>p.navn);
 const vn=g=>P(g).filter(p=>!p.barn).map(p=>p.navn);
@@ -421,7 +425,7 @@ function renderG(){
  $('#tally').innerHTML=`<div class="big"><span>Listen</span><b>${sum(live)}</b></div><div><span>Kommer</span><b>${by('kommer')}</b></div><div><span>Afventer</span><b>${by('inviteret')}</b></div>`;
  const s=sum(live.filter(g=>g.side==='Signe')),n=sum(live.filter(g=>g.side==='Nicolai')),f=sum(live.filter(g=>g.side==='Fælles')),t=s+n+f||1;
  $('#split').innerHTML=`<i class="c-s" style="width:${s/t*100}%"></i><i class="c-n" style="width:${n/t*100}%"></i><i class="c-f" style="width:${f/t*100}%"></i>`;
- const b=sum(live.filter(g=>g.tier==='B')),ch=live.reduce((t,g)=>t+nK(g),0),sp=live.reduce((t,g)=>t+nS(g),0);
+ const b=sum(live.filter(g=>g.tier==='B')),ch=live.reduce((t,g)=>t+nKt(g),0),sp=live.reduce((t,g)=>t+nSt(g),0);
  $('#legend').innerHTML=`<span class="ch">I kirken ${ch}</span><span class="ch">Spa ${sp}</span><span><em class="c-s"></em>Signe ${s}</span><span><em class="c-n"></em>Nicolai ${n}</span><span><em class="c-f"></em>Fælles ${f}</span>${by('liste')?`<span>Ikke inviteret ${by('liste')}</span>`:''}${kids?`<span>Børn ${kids}</span>`:''}${b?`<span>B-liste ${b}</span>`:''}${by('afbud')?`<span>Afbud ${by('afbud')}</span>`:''}`;
  $('#t-gn').textContent=sum(live)||'';renderK();renderS();
  const q=flt.q.toLowerCase();
@@ -434,8 +438,8 @@ function renderG(){
  const step=(g,f,lbl)=>`<span class="pm"><span class="lbl">${lbl}</span><button class="step w" data-f="${f}" data-d="-1" aria-label="Færre ${lbl.toLowerCase()} – ${esc(g.name)}">−</button><b>${num(g[f])}</b><button class="step w" data-f="${f}" data-d="1" aria-label="Flere ${lbl.toLowerCase()} – ${esc(g.name)}">+</button></span>`;
  const row=g=>{const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
   return `<div class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="r1"><em class="c-${sk}" title="${esc(SIDE[g.side]||g.side||'')}"></em><button class="ed nm" aria-label="Ret ${esc(g.name)}">${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</button></div>${flowHtml(g)}
-  <div class="pl">${P(g).map(p=>{const v=svP(g,p);return `<div class="pr" data-pid="${esc(p.id)}"><span class="pn">${esc(p.navn)}${p.barn?'<small class="bt">barn</small>':''}${v?`<small class="sv ${v.kommer?'ja':'nej'}">${v.kommer?(v.spa?'Kommer · spa':'Kommer'):'Kommer ikke'}</small>`:''}</span><label class="tg"><input type="checkbox" class="pk" data-f="kirke" ${p.kirke?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} i kirken"> Kirke</label><label class="tg"><input type="checkbox" class="pk" data-f="spa" ${p.spa?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} til spa"> Spa</label></div>`}).join('')}</div>
-  <div class="r2"><button class="lk w" aria-label="Send invitation til ${esc(g.name)}">${trin(g)>1?'Send igen':'Send invitation'} · ${ver(g)}</button></div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
+  <div class="pl">${P(g).map(p=>{const v=svP(g,p);return `<div class="pr" data-pid="${esc(p.id)}"><span class="pn">${esc(p.navn)}${p.barn?'<small class="bt">barn</small>':''}${v?`<small class="sv ${v.kommer?'ja':'nej'}">${v.kommer?(v.spa===true?'Kommer · spa':p.spa&&typeof v.spa!=='boolean'?'Kommer · spa?':'Kommer'):'Kommer ikke'}</small>`:g.svar_p&&g.svar?'<small class="sv nej">Mangler svar</small>':''}</span><label class="tg"><input type="checkbox" class="pk" data-f="kirke" ${p.kirke?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} i kirken"> Kirke</label><label class="tg"><input type="checkbox" class="pk" data-f="spa" ${p.spa?'checked':''} ${ro?'disabled':''} aria-label="${esc(p.navn)} til spa"> Spa</label></div>`}).join('')}</div>
+  <div class="r2">${nyt(g).length?`<span class="tag nyt">Mangler svar: ${esc(ogListe(nyt(g).map(p=>p.navn)))}</span>`:''}<button class="lk w" aria-label="Send invitation til ${esc(g.name)}">${trin(g)>1?'Send igen':'Send invitation'} · ${ver(g)}</button></div>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>`};
  if(!rows.length){skipListe=false;$('#glist').innerHTML=`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;return}
  if(visning==='gitter'&&skipListe){skipListe=false;return}
  const ae=document.activeElement;if(visning==='gitter'&&ae&&$('#glist').contains(ae)&&/INPUT|SELECT/.test(ae.tagName))return;
@@ -450,7 +454,7 @@ function renderG(){
  const grupper=list=>{const ks=[...new Set(list.map(gk))].sort((x,y)=>{const a=ORD.indexOf(x),b=ORD.indexOf(y);return (a<0?99:a)-(b<0?99:b)||x.localeCompare(y,'da')});
   return ks.map(k=>{const gs=list.filter(g=>gk(g)===k).sort((x,y)=>(x.created||0)-(y.created||0)||String(x.name).localeCompare(String(y.name),'da'));
    const lv=gs.filter(g=>g.status!=='afbud');
-   return `<section class="grp"><h3 class="gh">${esc(k)}<small>${pp(sum(lv))} · ${lv.reduce((t,g)=>t+nK(g),0)} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')};
+   return `<section class="grp"><h3 class="gh">${esc(k)}<small>${pp(sum(lv))} · ${lv.reduce((t,g)=>t+nKt(g),0)} i kirken</small></h3>${gs.map(row).join('')}</section>`}).join('')};
  const side=(navn,sk,list)=>list.length?`<div class="side"><h2 class="sh"><span><em class="c-${sk}"></em>${navn}</span><small>${pp(sum(list.filter(g=>g.status!=='afbud')))}</small></h2>${grupper(list)}</div>`:'';
  const sg=rows.filter(g=>g.side==='Signe'),ng=rows.filter(g=>g.side==='Nicolai'),fg=rows.filter(g=>g.side!=='Signe'&&g.side!=='Nicolai');
  $('#glist').innerHTML=`<div class="sides">${side('Signes gæster','s',sg)}${side('Nicolais gæster','n',ng)}</div>${side('Fælles','f',fg)}`;
@@ -505,7 +509,7 @@ function renderS(){renderSend();
  const kom=guests.filter(g=>g.status==='kommer'),af=guests.filter(g=>g.status==='afbud'),mangler=guests.filter(g=>g.status==='liste'||g.status==='inviteret');
  const svarede=guests.filter(g=>g.svar).length,kp=kom.reduce((s,g)=>s+pk(g),0);
  const kk=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.kirke).length,0);
- const ks=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.spa&&(g.svar_p?svP(g,p)?.spa:g.svar_spa!=='nej')).length,0);
+ const ks=kom.reduce((s,g)=>s+kommerP(g).filter(p=>p.spa&&(g.svar_p?svP(g,p)?.spa===true:g.svar_spa==='ja')).length,0);
  $('#t-sn').textContent=gOK&&guests.length?svarede+'/'+guests.length:'';
  const tc=[1,2,3,4].map(t=>guests.filter(g=>trin(g)===t).length);
  $('#stally').innerHTML=TRIN.map((l,i)=>`<div class="ft${i===3?' ftsv':''}"><span>${l}</span><b>${tc[i]}</b><small>${tc[i]===1?'invitation':'invitationer'}</small></div>`).join('');
@@ -515,15 +519,15 @@ function renderS(){renderSend();
  const srl=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><span class="m">${ver(g)} · ${TRIN[trin(g)-1].toLowerCase()}${trin(g)===3?' '+dag(g.aabnet):''}</span><button class="lk w" aria-label="Send invitation til ${esc(g.name)}">Send</button></div>`;
  const noter=guests.filter(g=>g.svar_note);
  const sek=(t,list,f,tom)=>`<div class="sl"><h3>${t}<small>${list.length}</small></h3>${list.length?list.map(f).join(''):`<p class="sempty">${tom}</p>`}</div>`;
- $('#slists').innerHTML=gOK?sek('Kommer',kom,sr,'Ingen har sagt ja endnu')+sek('Mangler svar',mangler,srl,'Alle har svaret 🎉')+sek('Afbud',af,sr,'Ingen afbud')+sek('Allergier og beskeder',noter,g=>`<div class="sn"><b>${esc(g.name)}:</b> <i>${esc(g.svar_note)}</i></div>`,'Ingen beskeder endnu')+`<div class="sl kp"><h3>Kontrolpanel<small>ret status</small></h3>${[...guests].sort((a,b)=>String(a.name).localeCompare(String(b.name),'da')).map(g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><select class="kps" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(TK).map(([k,l])=>`<option value="${k}" ${trinKey(g)===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div>`:'';
+ $('#slists').innerHTML=gOK?sek('Kommer',kom,sr,'Ingen har sagt ja endnu')+sek('Mangler svar',mangler,srl,'Alle har svaret 🎉')+(()=>{const ny=guests.filter(g=>nyt(g).length);return ny.length?sek('Skal svare på noget nyt',ny,g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}<i class="sw">${esc(ogListe(nyt(g).map(p=>p.navn)))} – ${nyt(g).some(p=>!(g.svar_p||{})[p.id])?'ny på invitationen':'spa søndag'}</i></span><button class="lk w" aria-label="Send invitationen igen til ${esc(g.name)}">Send igen</button></div>`,''):''})()+sek('Afbud',af,sr,'Ingen afbud')+sek('Allergier og beskeder',noter,g=>`<div class="sn"><b>${esc(g.name)}:</b> <i>${esc(g.svar_note)}</i></div>`,'Ingen beskeder endnu')+`<div class="sl kp"><h3>Kontrolpanel<small>ret status</small></h3>${[...guests].sort((a,b)=>String(a.name).localeCompare(String(b.name),'da')).map(g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><select class="kps" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(TK).map(([k,l])=>`<option value="${k}" ${trinKey(g)===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div>`:'';
 }
 document.querySelector('#slists').addEventListener('change',e=>{const el=e.target.closest('.kps');if(!el)return;const g=guests.find(x=>x.id===el.closest('[data-id]')?.dataset.id);if(g)saetTrin(g,el.value)});
 document.querySelector('#slists').addEventListener('click',e=>{const b=e.target.closest('.lk');if(!b)return;const g=guests.find(x=>x.id===b.closest('[data-id]')?.dataset.id);if(g)kopierLink(g,b)});
 function renderK(){
  const live=guests.filter(g=>g.status!=='afbud');
- const del=(g,ja)=>P(g).filter(p=>!!p.kirke===ja);
+ const del=(g,ja)=>P(g).filter(p=>!!p.kirke===ja&&!afm(g,p));
  const inn=live.filter(g=>del(g,true).length),out=live.filter(g=>del(g,false).length);
- const n=live.reduce((t,g)=>t+nK(g),0),m=live.reduce((t,g)=>t+pers(g)-nK(g),0);
+ const n=live.reduce((t,g)=>t+del(g,true).length,0),m=live.reduce((t,g)=>t+del(g,false).length,0);
  $('#kn').textContent=n;$('#t-kn').textContent=gOK?n+'/'+CAP:'';$('#kb').style.width=Math.min(100,n/CAP*100)+'%';
  $('#km').classList.toggle('over',n>CAP);
  $('#kmsg').textContent=n>CAP?`${n-CAP} for mange – tryk på en gæst for at flytte den til receptionen`:n===CAP?'Fuldt hus':`${CAP-n} ${CAP-n===1?'plads':'pladser'} tilbage`;

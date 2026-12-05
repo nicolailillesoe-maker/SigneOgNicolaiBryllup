@@ -56,6 +56,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
 .prog .pt div{flex:1;font-size:19px;line-height:1.3}
 .prog .pt small{display:block;font-style:italic;font-size:16px;color:var(--mut)}
 .prog .btn.main{display:flex;align-items:center;justify-content:center;text-decoration:none;margin-top:16px}
+.nyt{margin:0 0 14px;border:1px solid var(--gold);background:var(--card);padding:10px 12px;font-size:18px;line-height:1.35}
 .err{color:var(--rust);font-style:italic;min-height:1.3em;margin:10px 0 0}
 .tak{margin:26px auto 0;max-width:420px;border:1px solid var(--gold);padding:18px}
 .tak p{margin:0}.tak .big{font-size:26px;font-weight:600;margin-bottom:4px}
@@ -97,10 +98,11 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <div class="line"></div>
     <p class="date">Lørdag 28. august 2027</p>
     <div class="blocks" id="blocks"></div>
-    <div class="spa" id="spa" hidden><div class="blk"><h2>Søndag 29. august · Spa i Sverige</h2><p>Dagen efter tager vi den nærmeste familie med på spa med overnatning og middag om aftenen.</p></div></div>
+    <div class="spa" id="spa" hidden><div class="blk"><h2>Søndag 29. august · Spa i Sverige</h2><p id="spa-t">Dagen efter tager vi den nærmeste familie med på spa med overnatning og middag om aftenen.</p><p class="fr" style="margin:6px 0 0">Sted og tidspunkt følger – reservér dagen.</p></div></div>
     <p class="txt">Vi fejrer dagen med bobler, canapéer og god musik, på benene og i godt selskab. Kom og bliv hele aftenen.</p>
 
     <div class="rsvp" id="rsvp">
+      <p class="nyt" id="nyt" hidden></p>
       <h2 id="rq">Kan I komme?</h2>
       <p class="fr">Svar senest 1. juni 2027</p>
       <div id="plist"></div>
@@ -138,6 +140,7 @@ const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=
 function blk(h,lines){const d=el('div','blk');d.append(el('h2',null,h));const p=el('p');lines.forEach((l,i)=>{if(i)p.append(document.createElement('br'));p.append(l)});d.append(p);return d}
 const ene=()=>((inv.adults||0)+(inv.kids||0))<=1;
 const PL=()=>Array.isArray(inv.personer)?inv.personer:[];
+const mangler=()=>{const sp=inv.svar_p&&typeof inv.svar_p==='object'?inv.svar_p:null;if(!sp||!inv.svar)return [];return PL().filter(p=>{const v=sp[p.id];return !v||(v.kommer&&p.spa&&typeof v.spa!=='boolean')})};
 const ogL=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
 function hvad(p){return [p.kirke?'Vielse':'',  'fest', p.spa?'spa søndag':''].filter(Boolean).join(' · ')}
 function program(){const box=$('#prog-l');box.innerHTML='';const pl=PL();if(!PM){$('#prog').hidden=true;return}
@@ -148,10 +151,10 @@ function program(){const box=$('#prog-l');box.innerHTML='';const pl=PL();if(!PM)
  box.append(el('p','dg','Lørdag 28. august'));
  if(kir.length)box.append(pt(VIELSE_KL||'Følger','Vielse','Tiny Church, Nordhavn',kir.map(p=>p.navn)));
  box.append(pt('16–22','Fest','Nordhus, Århusgade 124A',ja.map(p=>p.navn)));
- if(spa.length){box.append(el('p','dg','Søndag 29. august'));box.append(pt('Hele dagen','Spa i Sverige','Overnatning og middag om aftenen',spa.map(p=>p.navn)))}
+ if(spa.length){box.append(el('p','dg','Søndag 29. august'));box.append(pt('Følger','Spa i Sverige','Sted og tidspunkt følger – reservér dagen',spa.map(p=>p.navn)))}
  const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
  const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Nicolai & Signes bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+'Fest på Nordhus kl. 16–22. signeognicolai.dk','END:VEVENT']];
- if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa i Sverige med Nicolai & Signe','END:VEVENT']);
+ if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa i Sverige med Nicolai & Signe','DESCRIPTION:Sted og tidspunkt følger. signeognicolai.dk','END:VEVENT']);
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//signeognicolai.dk//DA','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n');
  $('#kal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#prog').hidden=false}
 function visP(){const box=$('#plist');box.innerHTML='';
@@ -167,14 +170,22 @@ function vis(){
  if(inv.church){b.classList.add('two');b.append(blk('Vielse',[VIELSE_KL||'Tidspunkt følger','Tiny Church','Nordhavn']),blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
  else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']),el('p','txt','Vi bliver viet i en lille kreds i Tiny Church og glæder os til at fejre det med '+(en?'dig':'jer')+' på Nordhus fra kl. 16.'))}
  PM=PL().length>0;
- if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
+ if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length;
+  const kn=PL().filter(p=>p.kirke),sn=PL().filter(p=>p.spa),alle=PL().length;
+  const vb=[...b.querySelectorAll('.blk')].find(x=>x.querySelector('h2')?.textContent==='Vielse');
+  if(vb&&kn.length&&kn.length<alle){const q=el('p','fr',ogL(kn.map(p=>p.navn)));q.style.margin='4px 0 0';vb.append(q)}
+  if(!kn.length&&b.classList.contains('two')){b.innerHTML='';b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
+  $('#spa-t').textContent=sn.length===alle?(alle===1?'Dagen efter tager vi dig med på spa med overnatning og middag om aftenen.':'Dagen efter tager vi jer med på spa med overnatning og middag om aftenen.'):ogL(sn.map(p=>p.navn))+' er inviteret med på spa dagen efter, med overnatning og middag om aftenen.'}
  $('#spa').hidden=!inv.spa;
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
  $('#ja').textContent=en?'Jeg kommer':'Vi kommer';$('#nej').textContent=en?'Jeg kan desværre ikke':'Vi kan desværre ikke';
  const s=$('#antal');s.innerHTML='';for(let i=1;i<=Math.max(1,n);i++)s.append(new Option(i===1?'1 person':i+' personer',String(i)));s.value=String(Math.max(1,n));
  $('#antal-l').hidden=n<=1;$('#spaq').hidden=!inv.spa;
- $('#samlet').hidden=PM;$('#plist').hidden=!PM;if(PM){$('#jaflt').hidden=true;$('#rq').textContent=PL().length===1?'Kan du komme?':'Hvem kommer?';ps={};if(inv.svar_p&&typeof inv.svar_p==='object')for(const p of PL()){const v=inv.svar_p[p.id];if(v)ps[p.id]={kommer:!!v.kommer,spa:p.spa&&v.kommer?!!v.spa:undefined}}visP()}
- if(inv.svar){valg=inv.svar;spaValg=inv.svar_spa||null;if(inv.svar==='ja'&&inv.svar_antal!=null)s.value=String(Math.max(1,inv.svar_antal));$('#note').value=inv.svar_note||'';tak()}
+ $('#samlet').hidden=PM;$('#plist').hidden=!PM;if(PM){$('#jaflt').hidden=true;$('#rq').textContent=PL().length===1?'Kan du komme?':'Hvem kommer?';ps={};if(inv.svar_p&&typeof inv.svar_p==='object')for(const p of PL()){const v=inv.svar_p[p.id];if(v)ps[p.id]={kommer:!!v.kommer,spa:p.spa&&v.kommer&&typeof v.spa==='boolean'?v.spa:undefined}}visP()}
+  const ny=PM?mangler():[];
+ if(ny.length){const sp=inv.svar_p||{};const nyeP=ny.filter(p=>!sp[p.id]),spaP=ny.filter(p=>sp[p.id]);
+  $('#nyt').textContent='Der er kommet noget nyt: '+[spaP.length?ogL(spaP.map(p=>p.navn))+' er inviteret med på spa søndag':'',nyeP.length?ogL(nyeP.map(p=>p.navn))+' er kommet med på invitationen':''].filter(Boolean).join(', og ')+'. Svar for '+ogL(ny.map(p=>p.navn))+' herunder.';$('#nyt').hidden=false;$('#note').value=inv.svar_note||''}
+ else if(inv.svar){valg=inv.svar;spaValg=inv.svar_spa||null;if(inv.svar==='ja'&&inv.svar_antal!=null)s.value=String(Math.max(1,inv.svar_antal));$('#note').value=inv.svar_note||'';tak()}
  knapper()}
 function knapper(){if(PM){$('#jaflt').hidden=true;return}$('#ja').classList.toggle('on',valg==='ja');$('#nej').classList.toggle('on',valg==='nej');$('#jaflt').hidden=valg!=='ja';
  $('#spa-ja').classList.toggle('on',spaValg==='ja');$('#spa-nej').classList.toggle('on',spaValg==='nej')}
@@ -194,9 +205,9 @@ $('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#prog').hidden=
 $('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent='';
  if(PM){const mangler=PL().filter(p=>typeof ps[p.id]?.kommer!=='boolean');if(mangler.length){e.textContent='Svar for '+ogL(mangler.map(p=>p.navn))+'.';return}
   const spm=PL().filter(p=>p.spa&&ps[p.id].kommer&&typeof ps[p.id].spa!=='boolean');if(spm.length){e.textContent='Svar på spa for '+ogL(spm.map(p=>p.navn))+'.';return}
-  const body={};PL().forEach(p=>{body[p.id]={kommer:ps[p.id].kommer,spa:!!ps[p.id].spa}});const b=$('#send');b.disabled=true;
+  const body={};PL().forEach(p=>{body[p.id]={kommer:ps[p.id].kommer,spa:p.spa&&ps[p.id].kommer?!!ps[p.id].spa:null}});const b=$('#send');b.disabled=true;
   try{const j=await rpc('b_svar',{token:tok,svar:null,antal:null,note:$('#note').value.trim(),spa:null,personer:body});if(!j||!j.ok){e.textContent='Linket virker ikke længere. Skriv til os.';return}
-   inv.svar=Object.values(body).some(v=>v.kommer)?'ja':'nej';tak()}catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}return}
+   inv.svar=Object.values(body).some(v=>v.kommer)?'ja':'nej';inv.svar_p={};PL().forEach(p=>{inv.svar_p[p.id]={kommer:body[p.id].kommer,spa:body[p.id].kommer&&p.spa?body[p.id].spa:null}});$('#nyt').hidden=true;tak()}catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}return}
  if(!valg){e.textContent='Vælg først, om '+(ene()?'du':'I')+' kommer.';return}
  if(valg==='ja'&&inv.spa&&!spaValg){e.textContent='Svar også på spa søndag.';return}
  const b=$('#send');b.disabled=true;
