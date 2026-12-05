@@ -4,159 +4,186 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Signe &amp; Nicolai – bryllup</title>
+<meta name="theme-color" content="#F4EFE6">
+<title>Signe &amp; Nicolai – gæster og plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Karla:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: varm, elegant og hverdagsklar – et værktøj to forlovede bruger fra sofaen.
-   IDEA: et bryllupskort-kartotek – hver gæst er et lille bordkort.
-   PICTURE: selve gæstelisten og planen, med en tæller-stribe som overblik.
-   COLOUR+TYPE: dyb blomme-felt, rosa støtte, guld accent; Cormorant Garamond + Karla.
-   LAYOUT: header-felt i fuld bredde, faner, ét roligt spor op til 920px. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#151014);--ink:light-dark(#21151f,#f3ebf0);--mut:light-dark(#6f6170,#b6a7b4);--plum:light-dark(#3b1d3c,#2b1529);--on:#fbf3f6;--blush:light-dark(#f7e7e2,#33222c);--line:light-dark(#eadde3,#3a2a35);--gold:light-dark(#9a6a17,#e3b862);--card:light-dark(#fff,#1d161b);--bad:light-dark(#a3322f,#f08a84)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Nordisk romantik (Signes ordre, Design 5/12): linned og papir, salvie, støvet rose. Cormorant Garamond + Jost. Én kvist pr. side. */
+:root{color-scheme:light;--bg:#F4EFE6;--paper:#FBF8F2;--line:#E2DACB;--line2:#D6CDBC;--sage:#5F7359;--sage2:#6F8268;--rose:#C79A8E;--rosewood:#8E5447;--stone:#B9AE9A;--ink:#2B2F2A;--mut:#5F655C;--serif:"Cormorant Garamond",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Karla,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.1;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.wrap{max-width:920px;margin:0 auto;padding:0 max(4vw,16px)}
+:focus-visible{outline:2px solid var(--rosewood);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+.amp{font-style:italic;color:var(--rosewood)}
+.caps{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.btn{min-height:46px;border:0;border-radius:4px;padding:0 20px;background:var(--sage);color:var(--paper);font-weight:500;letter-spacing:.03em}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line2)}
+.btn.warn{background:transparent;color:var(--rosewood);border:1px solid var(--rose)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--plum);color:var(--on);padding:clamp(26px,5vw,52px) 0 0}
-.top h1{font-size:clamp(38px,8vw,52px)}
-.top p{margin:6px 0 0;opacity:.85;font-size:17px}
-.top .cd{color:light-dark(#f0c978,#e3b862);font-weight:700}
-.tabs{display:flex;gap:4px;margin-top:22px}
-.tabs a{color:var(--on);text-decoration:none;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:700;opacity:.75;min-height:44px}
-.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
-.tabs small{font-weight:400;opacity:.7;margin-left:4px}
+.top{border-bottom:1px solid var(--line);text-align:center;padding:30px 20px 0}
+.top h1{font-weight:500;font-size:clamp(40px,10vw,52px);line-height:1;margin-top:6px}
+.top .cd{color:var(--rosewood)}
+.tabs{display:flex;justify-content:center;gap:32px;margin-top:8px}
+.tabs a{display:inline-flex;align-items:baseline;gap:6px;min-height:44px;padding:10px 2px;border-bottom:2px solid transparent;color:var(--mut);text-decoration:none;font-weight:500;font-size:15px}
+.tabs a[aria-current=page]{border-bottom-color:var(--sage);color:var(--ink);font-weight:600}
+.tabs small{font-weight:400;color:var(--mut)}
 </style>
-<header class="top">
-  <div class="wrap">
-    <h1>Signe &amp; Nicolai</h1>
-    <p>Lørdag 28. august 2027 · <span class="cd" id="cd"></span></p>
-    <p>Vielse i Tiny Church · reception på Nordhus, Nordhavn</p>
-    <nav class="tabs" id="tabs" aria-label="Sektioner" hidden>
-      <a href="#gaester" id="t-g">Gæster <small id="t-gn"></small></a>
-      <a href="#plan" id="t-p">Plan <small id="t-pn"></small></a>
-    </nav>
-  </div>
+<header class="top" id="top" hidden>
+  <p class="caps" style="margin:0">28. august 2027 · <span class="cd" id="cd"></span></p>
+  <h1>Signe <span class="amp">&amp;</span> Nicolai</h1>
+  <nav class="tabs" id="tabs" aria-label="Sektioner">
+    <a href="#gaester" id="t-g">Gæster <small id="t-gn"></small></a>
+    <a href="#plan" id="t-p">Plan <small id="t-pn"></small></a>
+  </nav>
 </header>
 
 <style>
-main{padding:22px 0 60px}
-.note{background:var(--blush);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
-.note:empty{display:none}
-.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.tally div{background:var(--blush);border-radius:14px;padding:12px 14px}
-.tally b{display:block;font:700 clamp(28px,6vw,40px)/1 "Cormorant Garamond",serif}
-.tally span{font-size:13px;color:var(--mut)}
-.tally .big{background:var(--plum);color:var(--on)}.tally .big span{color:var(--on);opacity:.8}
-.split{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line)}
-.split i{display:block;height:100%}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mut);margin:6px 0 18px}
-.legend em{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.c-s{background:#b5527a}.c-n{background:var(--gold)}.c-f{background:light-dark(#6f6170,#8d7d8a)}
-@media(max-width:600px){.tally{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
-.bar input[type=search]{flex:1 1 200px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--card);font-size:16px}
-.bar select{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-size:16px}
-.btn{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:700;background:var(--plum);color:var(--on)}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.warn{background:transparent;color:var(--bad);border:1px solid currentColor}
-.ro .w{display:none}
-</style>
-<style>
-.login{max-width:420px;margin:0 auto;padding:32px max(4vw,16px) 60px;display:grid;gap:14px}
-.login h2{font-size:34px}.login p{margin:0;color:var(--mut)}
-.login .err{color:var(--bad);font-weight:700;min-height:1.4em}
-.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:40px}
+.login{max-width:420px;margin:0 auto;padding:56px 28px 40px;min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:26px}
+.wreath{position:relative;width:230px;height:230px;display:flex;align-items:center;justify-content:center}
+.wreath svg{position:absolute;inset:0}
+.wreath .n{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1}
+.wreath .a{font-family:var(--serif);font-style:italic;font-size:30px;line-height:1;color:var(--rosewood)}
+.lg-t{text-align:center;display:flex;flex-direction:column;gap:4px}
+.lg-t h2{font-weight:600;font-size:34px}.lg-t p{margin:0;color:var(--mut);font-size:15px}
+.lg-f{width:100%;display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:500;letter-spacing:.06em;color:var(--mut)}
+.f input,.f select,.f textarea{min-height:48px;border:1px solid var(--line2);border-radius:4px;padding:8px 14px;background:var(--paper);color:var(--ink);font-size:16px;letter-spacing:normal;font-weight:400}
+.lg-f input[type=password]{min-height:50px;font-size:18px;letter-spacing:.2em}
+.lg-f input::placeholder{letter-spacing:normal;font-size:16px}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--ink)}
+.chk input{width:20px;height:20px;accent-color:var(--sage);margin:0}
+.err{color:var(--rosewood);font-weight:600;min-height:1.4em;margin:0;font-size:15px}
+.lg-foot{margin:auto 0 0;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--mut);text-align:center}
 </style>
 <section class="login" id="login" hidden>
-  <h2 id="lg-h">Velkommen</h2>
-  <p id="lg-p">Skriv jeres fælles kode.</p>
-  <form id="lg-f" style="display:grid;gap:14px">
+  <div class="wreath">
+    <svg width="230" height="230" viewBox="0 0 230 230" fill="none" stroke="#6F8268" stroke-width="1.1" stroke-linecap="round" aria-hidden="true">
+      <path d="M115 214 C 40 210, 14 150, 22 104 C 30 58, 66 24, 112 18"/><path d="M115 214 C 190 210, 216 150, 208 104 C 200 58, 164 24, 118 18"/>
+      <ellipse cx="30" cy="150" rx="10" ry="3.6" transform="rotate(-60 30 150)"/><ellipse cx="44" cy="168" rx="10" ry="3.6" transform="rotate(30 44 168)"/>
+      <ellipse cx="22" cy="118" rx="10" ry="3.6" transform="rotate(-80 22 118)"/><ellipse cx="34" cy="80" rx="10" ry="3.6" transform="rotate(-110 34 80)"/>
+      <ellipse cx="56" cy="50" rx="10" ry="3.6" transform="rotate(-140 56 50)"/><ellipse cx="84" cy="30" rx="10" ry="3.6" transform="rotate(-160 84 30)"/>
+      <ellipse cx="200" cy="150" rx="10" ry="3.6" transform="rotate(60 200 150)"/><ellipse cx="186" cy="168" rx="10" ry="3.6" transform="rotate(-30 186 168)"/>
+      <ellipse cx="208" cy="118" rx="10" ry="3.6" transform="rotate(80 208 118)"/><ellipse cx="196" cy="80" rx="10" ry="3.6" transform="rotate(110 196 80)"/>
+      <ellipse cx="174" cy="50" rx="10" ry="3.6" transform="rotate(140 174 50)"/><ellipse cx="146" cy="30" rx="10" ry="3.6" transform="rotate(160 146 30)"/>
+      <circle cx="115" cy="210" r="3.4" fill="#C79A8E" stroke="none"/><circle cx="107" cy="214" r="2.6" fill="#C79A8E" stroke="none"/>
+      <circle cx="123" cy="214" r="2.6" fill="#C79A8E" stroke="none"/><circle cx="115" cy="18" r="2.4" fill="#C79A8E" stroke="none"/>
+    </svg>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center">
+      <span class="n">Signe</span><span class="a">&amp;</span><span class="n">Nicolai</span>
+      <span class="caps" style="margin-top:8px">28 · 08 · 2027</span>
+    </div>
+  </div>
+  <div class="lg-t"><h2 id="lg-h">Velkommen</h2><p id="lg-p">Skriv jeres fælles kode.</p></div>
+  <form id="lg-f" class="lg-f">
     <label class="f">Kode<input id="lg-k" type="password" autocomplete="current-password" required></label>
     <label class="f" id="lg-ny" hidden>Gentag koden<input id="lg-k2" type="password" autocomplete="new-password"></label>
-    <label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="lg-husk" checked style="width:20px;height:20px"> Husk koden på denne telefon</label>
+    <label class="chk"><input type="checkbox" id="lg-husk" checked> Husk koden på denne telefon</label>
     <p class="err" id="lg-msg" role="alert"></p>
-    <button class="btn" id="lg-b">Åbn</button>
+    <button class="btn" id="lg-b" style="min-height:52px;font-size:16px;letter-spacing:.08em">Åbn</button>
   </form>
+  <p class="lg-foot">Tiny Church · Nordhus, Nordhavn</p>
 </section>
+
+<style>
+main.wrap{padding:20px 16px 60px}
+.note{background:var(--paper);border:1px solid var(--rose);color:var(--rosewood);border-radius:4px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.note:empty{display:none}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+@media(min-width:620px){.tally{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tally div{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tally b{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1}
+.tally span{font-size:12px;color:var(--mut)}
+.tally .big{background:var(--sage);border-color:var(--sage);color:var(--paper)}.tally .big span{color:var(--paper);opacity:.9}
+.split{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line)}
+.split i{display:block;height:100%}
+.c-s{background:var(--rose)}.c-n{background:var(--sage2)}.c-f{background:var(--stone)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mut);margin:6px 0 16px}
+.legend .ch{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.bar input[type=search]{flex:1 1 200px;min-height:46px;border:1px solid var(--line2);border-radius:4px;padding:0 14px;background:var(--paper);font-size:16px}
+.bar select{min-height:46px;border:1px solid var(--line2);border-radius:4px;padding:0 10px;background:var(--paper);font-size:15px}
+.ro .w{display:none}
+</style>
 <main class="wrap" id="app" hidden>
 <p class="note" id="msg">Henter jeres data …</p>
 
-<section id="v-g" aria-labelledby="h-g">
-  <h2 id="h-g" class="sr" style="position:absolute;left:-9999px">Gæsteliste</h2>
+<section id="v-g" aria-label="Gæsteliste">
   <div class="tally" id="tally"></div>
   <div class="split" id="split"></div>
   <div class="legend" id="legend"></div>
   <div class="bar">
-    <input type="search" id="q" placeholder="Søg navn, gruppe eller note" aria-label="Søg">
+    <input type="search" id="q" placeholder="Søg navn, gruppe, note" aria-label="Søg">
+    <button class="btn w" id="addG">+ Tilføj gæst</button>
+  </div>
+  <div class="bar">
     <select id="fst" aria-label="Status"><option value="alle">Alle status</option><option value="liste">På listen</option><option value="inviteret">Inviteret</option><option value="kommer">Kommer</option><option value="afbud">Afbud</option></select>
     <select id="fsd" aria-label="Side"><option value="alle">Begge sider</option><option value="Signe">Signes side</option><option value="Nicolai">Nicolais side</option><option value="Fælles">Fælles</option></select>
-    <button class="btn w" id="addG">+ Tilføj gæst</button>
     <button class="btn ghost" id="cp">Kopiér til Excel</button>
   </div>
   <style>
   .list{display:grid;gap:10px}
-  .g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
-  .g h3{font-size:24px}
-  .g .meta{margin:2px 0 0;color:var(--mut);font-size:14px}
-  .g .nt{margin:4px 0 0;font-size:14px}
-  .g .act{display:flex;gap:6px;align-items:center}
-  .g select{min-height:44px;border-radius:10px;border:1px solid var(--line);padding:0 8px;background:var(--card);font-weight:700;font-size:15px}
-  .g[data-st=kommer] select{background:var(--plum);color:var(--on);border-color:var(--plum)}
-  .g[data-st=inviteret] select{border-color:var(--gold);color:var(--gold)}
-  .g[data-st=afbud]{opacity:.6}.g[data-st=afbud] h3{text-decoration:line-through}
-  .tier{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:4px;font-family:Karla,sans-serif;color:var(--mut)}
-  .icon{min-height:44px;min-width:44px;border:1px solid var(--line);border-radius:10px;background:transparent}
-  .empty{text-align:center;padding:36px 16px;color:var(--mut);border:1px dashed var(--line);border-radius:16px}
-  @media(max-width:600px){.g{grid-template-columns:minmax(0,1fr)}.g .act select{flex:1}}
+  .g{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;box-shadow:0 1px 0 #E9E2D5}
+  .g-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .side{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+  .s-s{color:var(--rosewood)}.s-n{color:var(--sage)}
+  .g-act{display:inline-flex;align-items:center;gap:6px}
+  .g h3{font-weight:600;font-size:25px}
+  .g .meta{margin:0;font-size:13px;color:var(--mut)}
+  .g .nt{margin:0;font-family:var(--serif);font-style:italic;font-size:17px}
+  .st{appearance:none;-webkit-appearance:none;min-height:36px;border-radius:999px;padding:0 30px 0 14px;font-size:13px;font-weight:500;background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none' stroke='%235F655C' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E") no-repeat right 12px center;border:1px solid var(--line2);color:var(--mut)}
+  .g[data-st=kommer] .st{background-color:var(--sage);border-color:var(--sage);color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 12 12' fill='none' stroke='%23FBF8F2' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E")}
+  .g[data-st=inviteret] .st{border-color:var(--rose);color:var(--rosewood)}
+  .g[data-st=afbud] .st{border-style:dashed}
+  .g[data-st=afbud]{opacity:.65}.g[data-st=afbud] h3{text-decoration:line-through}
+  .ed{width:36px;height:36px;border:1px solid var(--line2);border-radius:999px;background:transparent;color:var(--mut);display:inline-flex;align-items:center;justify-content:center}
+  .tier{font-family:Jost,sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line2);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:5px;color:var(--mut)}
+  .empty{text-align:center;padding:36px 16px;color:var(--mut);border:1px dashed var(--line2);border-radius:4px;font-family:var(--serif);font-style:italic;font-size:19px}
   </style>
   <div class="list" id="glist"></div>
-  <textarea id="cpbox" readonly style="display:none;width:100%;height:140px;margin-top:12px;border-radius:12px;border:1px solid var(--line);padding:10px;font-size:13px;background:var(--card)"></textarea>
+  <textarea id="cpbox" readonly style="display:none;width:100%;height:140px;margin-top:12px;border-radius:4px;border:1px solid var(--line2);padding:10px;font-size:13px;background:var(--paper)"></textarea>
 </section>
 
-<section id="v-p" hidden aria-labelledby="h-p">
+<section id="v-p" hidden aria-label="Plan">
   <style>
-  .prog{display:flex;align-items:center;gap:14px;margin-bottom:18px}
-  .prog .track{flex:1;height:10px;border-radius:6px;background:var(--line);overflow:hidden}
-  .prog .track i{display:block;height:100%;background:var(--gold)}
-  .prog b{font:700 30px/1 "Cormorant Garamond",serif}
-  .mon{margin:22px 0 8px;font-size:26px}
-  .mon small{font:400 14px Karla,sans-serif;color:var(--mut);margin-left:8px}
-  .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-  .t input{width:24px;height:24px;accent-color:var(--plum);margin:10px}
-  .t .ti{background:none;border:0;padding:6px 0;text-align:left;font-weight:600;min-height:44px}
-  .t .ti small{display:block;font-weight:400;color:var(--mut);font-size:14px}
-  .t .d{white-space:nowrap;font-size:14px;color:var(--mut);text-align:right}
-  .t .who{display:block;font-size:12px}
+  .prog{display:flex;align-items:center;gap:14px}
+  .prog b{font-family:var(--serif);font-weight:600;font-size:34px;line-height:1}
+  .prog .track{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+  .prog .track i{display:block;height:100%;background:var(--sage2)}
+  .pbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px}
+  .mon{margin:16px 0 4px;display:flex;align-items:baseline;gap:10px;font-weight:600;font-size:26px}
+  .mon small{font-family:Jost,sans-serif;font-weight:400;font-size:13px;color:var(--mut)}
+  .t{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+  .t input{width:22px;height:22px;accent-color:var(--sage);margin:0 2px}
+  .t .ti{min-height:44px;border:0;background:none;padding:4px 0;text-align:left;font-size:15px;font-weight:500;color:var(--ink);display:flex;flex-direction:column;justify-content:center}
+  .t .ti small{font-family:var(--serif);font-style:italic;font-size:16px;font-weight:500;color:var(--mut)}
+  .t .d{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;color:var(--mut);white-space:nowrap}
+  .t .who{font-size:11px;letter-spacing:.1em;text-transform:uppercase}
   .t.done .ti{text-decoration:line-through;color:var(--mut)}
-  .t.late:not(.done) .d{color:var(--bad);font-weight:700}
+  .t.late:not(.done) .d{color:var(--rosewood);font-weight:600}
   </style>
-  <h2 id="h-p" style="position:absolute;left:-9999px">Plan</h2>
   <div class="prog"><b id="pn"></b><div class="track"><i id="pb" style="width:0"></i></div></div>
-  <div class="bar"><button class="btn w" id="addT">+ Tilføj opgave</button><label style="display:flex;gap:8px;align-items:center;min-height:44px"><input type="checkbox" id="hide" style="width:20px;height:20px"> Skjul færdige</label></div>
+  <div class="pbar"><button class="btn w" id="addT">+ Tilføj opgave</button><label class="chk" style="font-size:14px"><input type="checkbox" id="hide"> Skjul færdige</label></div>
   <div id="tlist"></div>
 </section>
+<style>.foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:44px}.foot .btn{font-size:14px}</style>
 <div class="foot"><button class="btn ghost" id="skift">Skift kode</button><button class="btn ghost" id="ud">Log ud på denne telefon</button></div>
 </main>
 
 <style>
-dialog{border:0;border-radius:18px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
-dialog::backdrop{background:#1a0d1999}
-dialog form{padding:20px;display:grid;gap:12px}
-dialog h3{font-size:30px}
-.f{display:grid;gap:4px;font-size:14px;color:var(--mut)}
-.f input,.f select,.f textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--card);color:var(--ink);font-size:16px}
+dialog{border:1px solid var(--line);border-radius:4px;padding:0;width:min(520px,94vw);background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #2b2f2a40}
+dialog::backdrop{background:#2b2f2a66}
+dialog form{padding:22px;display:grid;gap:12px}
+dialog h3{font-weight:600;font-size:30px}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:4px}
 .btns .warn{margin-right:auto}
@@ -181,14 +208,6 @@ dialog h3{font-size:30px}
   <label class="f">Note<textarea id="g-note" rows="2" placeholder="Allergier, overnatning, plus-one …"></textarea></label>
   <div class="btns"><button type="button" class="btn warn" id="g-del">Slet</button><button type="button" class="btn ghost" data-close>Annullér</button><button class="btn" id="g-save">Gem</button></div>
 </form></dialog>
-<dialog id="dk"><form id="fk" method="dialog">
-  <h3>Skift kode</h3>
-  <label class="f">Ny kode (mindst 8 tegn)<input id="k-ny" type="password" autocomplete="new-password" required minlength="8"></label>
-  <label class="f">Gentag<input id="k-ny2" type="password" autocomplete="new-password" required></label>
-  <p class="err" id="k-msg" style="color:var(--bad);margin:0"></p>
-  <div class="btns"><button type="button" class="btn ghost" data-close>Annullér</button><button class="btn">Skift</button></div>
-</form></dialog>
-<datalist id="groups"><option value="Familie"><option value="Venner"><option value="Kolleger"><option value="Naboer"><option value="Tennis"></datalist>
 
 <dialog id="dt"><form id="ft" method="dialog">
   <h3 id="dth">Ny opgave</h3>
@@ -200,6 +219,15 @@ dialog h3{font-size:30px}
   <label class="f">Note<textarea id="t-note" rows="2"></textarea></label>
   <div class="btns"><button type="button" class="btn warn" id="t-del">Slet</button><button type="button" class="btn ghost" data-close>Annullér</button><button class="btn">Gem</button></div>
 </form></dialog>
+
+<dialog id="dk"><form id="fk" method="dialog">
+  <h3>Skift kode</h3>
+  <label class="f">Ny kode (mindst 8 tegn)<input id="k-ny" type="password" autocomplete="new-password" required minlength="8"></label>
+  <label class="f">Gentag<input id="k-ny2" type="password" autocomplete="new-password" required></label>
+  <p class="err" id="k-msg"></p>
+  <div class="btns"><button type="button" class="btn ghost" data-close>Annullér</button><button class="btn">Skift</button></div>
+</form></dialog>
+<datalist id="groups"><option value="Familie"><option value="Venner"><option value="Kolleger"><option value="Naboer"><option value="Tennis"></datalist>
 
 <script>
 {
@@ -216,7 +244,7 @@ const pd=s=>{const [y,m,d]=String(s||'').split('-').map(Number);return new Date(
 
 /* nedtælling */
 {const t=new Date();t.setHours(0,0,0,0);const n=Math.round((new Date(2027,7,28)-t)/864e5);
- $('#cd').textContent=n>1?'om '+n+' dage':n===1?'i morgen!':n===0?'i dag 💍':'gift!';}
+ $('#cd').textContent=n>1?'om '+n+' dage':n===1?'i morgen':n===0?'i dag':'gift';}
 
 /* faner */
 function view(){const p=location.hash==='#plan';$('#v-g').hidden=p;$('#v-p').hidden=!p;
@@ -233,11 +261,11 @@ function renderG(){
  const sum=(a)=>a.reduce((s,g)=>s+pers(g),0);
  const by=s=>sum(guests.filter(g=>g.status===s));
  const kids=live.reduce((s,g)=>s+num(g.kids),0);
- $('#tally').innerHTML=`<div class="big"><b>${sum(live)}</b><span>personer på listen${kids?' · heraf '+kids+(kids===1?' barn':' børn'):''}</span></div><div><b>${by('kommer')}</b><span>har sagt ja</span></div><div><b>${by('inviteret')}</b><span>afventer svar</span></div><div><b>${by('liste')}</b><span>ikke inviteret endnu</span></div>`;
+ $('#tally').innerHTML=`<div class="big"><b>${sum(live)}</b><span>på listen${kids?' · '+kids+(kids===1?' barn':' børn'):''}</span></div><div><b>${by('kommer')}</b><span>har sagt ja</span></div><div><b>${by('inviteret')}</b><span>afventer svar</span></div><div><b>${by('liste')}</b><span>ikke inviteret</span></div>`;
  const s=sum(live.filter(g=>g.side==='Signe')),n=sum(live.filter(g=>g.side==='Nicolai')),f=sum(live.filter(g=>g.side==='Fælles')),t=s+n+f||1;
  $('#split').innerHTML=`<i class="c-s" style="width:${s/t*100}%"></i><i class="c-n" style="width:${n/t*100}%"></i><i class="c-f" style="width:${f/t*100}%"></i>`;
  const b=sum(live.filter(g=>g.tier==='B')),ch=sum(live.filter(g=>g.church!==false));
- $('#legend').innerHTML=`<span><b>I kirken ${ch}</b></span><span><em class="c-s"></em>Signe ${s}</span><span><em class="c-n"></em>Nicolai ${n}</span><span><em class="c-f"></em>Fælles ${f}</span>${b?`<span>B-liste ${b}</span>`:''}${by('afbud')?`<span>Afbud ${by('afbud')}</span>`:''}`;
+ $('#legend').innerHTML=`<span class="ch">I kirken ${ch}</span><span>Signe ${s}</span><span>Nicolai ${n}</span><span>Fælles ${f}</span>${b?`<span>B-liste ${b}</span>`:''}${by('afbud')?`<span>Afbud ${by('afbud')}</span>`:''}`;
  $('#t-gn').textContent=sum(live)||'';
  const q=flt.q.toLowerCase();
  const rows=guests.filter(g=>(flt.st==='alle'||g.status===flt.st)&&(flt.sd==='alle'||g.side===flt.sd)&&(!q||[g.name,g.group,g.note,g.contact].join(' ').toLowerCase().includes(q)))
@@ -245,10 +273,9 @@ function renderG(){
  if(!gOK){$('#glist').innerHTML='';return}
  $('#glist').innerHTML=rows.length?rows.map(g=>{const a=num(g.adults),k=num(g.kids);
   const ppl=[a?a+(a===1?' voksen':' voksne'):'',k?k+(k===1?' barn':' børn'):''].filter(Boolean).join(', ');
-  return `<article class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div><h3>${esc(g.name)}${g.tier==='B'?'<span class="tier">B</span>':''}</h3>
-  <p class="meta">${esc([SIDE[g.side]||g.side,g.group,ppl,g.church===false?'kun reception':''].filter(Boolean).join(' · '))}</p>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</div>
-  <div class="act"><select class="st" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(ST).map(([v,l])=>`<option value="${v}" ${g.status===v?'selected':''}>${l}</option>`).join('')}</select>
-  <button class="icon ed w" aria-label="Redigér ${esc(g.name)}">✎</button></div></article>`}).join('')
+  const sk=g.side==='Signe'?'s':g.side==='Nicolai'?'n':'f';
+  return `<article class="g" data-id="${esc(g.id)}" data-st="${esc(g.status)}"><div class="g-top"><span class="side s-${sk}">${esc(SIDE[g.side]||g.side||'')}</span><span class="g-act"><select class="st" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(ST).map(([v,l])=>`<option value="${v}" ${g.status===v?'selected':''}>${l}</option>`).join('')}</select><button class="ed w" aria-label="Ret ${esc(g.name)}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"/></svg></button></span></div>
+  <h3>${esc(g.name)}${g.tier==='B'?'<span class="tier">B-liste</span>':''}</h3><p class="meta">${esc([g.group,ppl,g.church===false?'kun reception':''].filter(Boolean).join(' · '))}</p>${g.note?`<p class="nt">${esc(g.note)}</p>`:''}</article>`}).join('')
   :`<div class="empty">${guests.length?'Ingen gæster matcher filteret.':'Listen er tom. Tryk “+ Tilføj gæst” og skriv den første.'}</div>`;
 }
 $('#q').addEventListener('input',e=>{flt.q=e.target.value;renderG()});
@@ -324,9 +351,9 @@ async function gem(tabel,id,data){try{const j=await rpc('b_gem',{kode,tabel,rid:
  catch(e){msg('Kunne ikke gemme lige nu – prøv igen om lidt.')}await opdater()}
 async function slet(tabel,id){try{await rpc('b_slet',{kode,tabel,rid:id})}catch(e){msg('Kunne ikke slette lige nu – prøv igen om lidt.')}await opdater()}
 function husk(k,fast){try{localStorage.removeItem(LK);sessionStorage.removeItem(LK);(fast?localStorage:sessionStorage).setItem(LK,k)}catch{}}
-function visApp(){$('#login').hidden=true;$('#app').hidden=false;$('#tabs').hidden=false;clearInterval(poll);poll=setInterval(opdater,20000)}
-function visLogin(t){$('#app').hidden=true;$('#tabs').hidden=true;$('#login').hidden=false;
- $('#lg-h').textContent=harKode?'Velkommen':'Vælg jeres kode';
+function visApp(){$('#login').hidden=true;$('#app').hidden=false;$('#top').hidden=false;clearInterval(poll);poll=setInterval(opdater,20000)}
+function visLogin(t){$('#app').hidden=true;$('#top').hidden=true;$('#login').hidden=false;
+ $('#lg-h').textContent=harKode?'Velkommen':'Vælg jeres kode';$('#lg-k').placeholder=harKode?'':'Mindst 8 tegn';
  $('#lg-p').textContent=harKode?'Skriv jeres fælles kode.':'Første gang: vælg en fælles kode på mindst 8 tegn, og del den med hinanden. Den, der kender koden, kan se og rette listen.';
  $('#lg-ny').hidden=harKode;$('#lg-k').autocomplete=harKode?'current-password':'new-password';$('#lg-msg').textContent=t||'';$('#lg-k').value='';$('#lg-k2').value=''}
 function logud(t){kode='';try{localStorage.removeItem(LK);sessionStorage.removeItem(LK)}catch{}clearInterval(poll);visLogin(t)}
