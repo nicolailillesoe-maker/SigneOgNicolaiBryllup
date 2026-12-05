@@ -256,6 +256,8 @@ main{padding:16px 0 10px}
   .sr .n{flex:1;font-weight:600;display:flex;flex-direction:column}.sr .sw{font-weight:400;font-size:15px;color:var(--mut)}
   .sr .m{font-family:var(--sans);font-size:12px;color:var(--mut);white-space:nowrap}
   .tag{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--gold);padding:1px 6px;color:var(--rust);white-space:nowrap}
+  .kps{min-height:40px;border:1px solid var(--rose);border-radius:2px;background:var(--card);padding:0 8px;font-family:var(--sans);font-size:14px;color:var(--plum);max-width:52%}
+  .kp .sr{gap:10px}
   .sn{padding:6px 0;border-bottom:1px solid var(--line);font-size:17px}.sn b{font-weight:600}.sn i{color:var(--rust)}
   .sempty{font-style:italic;color:var(--mut);margin:8px 0}
   </style>
@@ -313,7 +315,7 @@ dialog h3{font-size:30px}
     <label class="f">Børn<input id="g-kid" type="text" placeholder="Navne, adskilt med komma" autocomplete="off"></label>
   </div>
   <div class="row">
-    <label class="f">Status<select id="g-st"><option value="liste">På listen</option><option value="inviteret">Inviteret</option><option value="kommer">Kommer</option><option value="afbud">Afbud</option></select></label>
+    <label class="f">Status<select id="g-st"><option value="ikke_sendt">Ikke sendt</option><option value="sendt">Sendt</option><option value="aabnet">Åbnet</option><option value="kommer">Svaret: kommer</option><option value="afbud">Svaret: afbud</option></select></label>
     <label class="f">Liste<select id="g-tier"><option value="A">A – skal med</option><option value="B">B – hvis plads</option></select></label>
   </div>
   <label class="f">Adresse / mail<input id="g-contact" placeholder="Til invitationen"></label>
@@ -427,7 +429,12 @@ function renderG(){
 const CAP=50;
 const ver=g=>nS(g)?'A':nK(g)?'B':'C';
 const TRIN=['Ikke sendt','Sendt','Åbnet','Svaret'];
+const TK={ikke_sendt:'Ikke sendt',sendt:'Sendt',aabnet:'Åbnet',kommer:'Svaret: kommer',afbud:'Svaret: afbud'};
 const trin=g=>g.svar||g.status==='kommer'||g.status==='afbud'?4:g.aabnet?3:g.status&&g.status!=='liste'?2:1;
+const trinKey=g=>{const t=trin(g);return t===4?(g.status==='afbud'||(!g.status&&g.svar==='nej')||(g.svar==='nej'&&g.status!=='kommer')?'afbud':'kommer'):['ikke_sendt','sendt','aabnet'][t-1]};
+const okTrin=(g,ny)=>{const tab=[];if(g.svar&&['ikke_sendt','sendt','aabnet'].includes(ny))tab.push('svaret');if(g.aabnet&&['ikke_sendt','sendt'].includes(ny))tab.push('at invitationen er åbnet');return !tab.length||confirm(`${g.name}: ${tab.join(' og ')} bliver nulstillet. Fortsæt?`)};
+async function saetTrin(g,ny,spurgt){if(ny===trinKey(g))return;if(!spurgt&&!okTrin(g,ny)){renderG();return}
+ try{const j=await rpc('b_trin',{kode,rid:g.id,trin:ny});if(!j||!j.ok){logud('Koden er skiftet. Skriv den nye.');return}}catch(e){msg('Kunne ikke ændre status lige nu – prøv igen om lidt.')}await opdater()}
 const dag=t=>{const m=/^\d{4}-(\d\d)-(\d\d)/.exec(t||'');return m?Number(m[2])+'/'+Number(m[1]):''};
 const flowHtml=g=>{const t=trin(g),af=t===4&&(g.svar==='nej'||g.status==='afbud');return `<ol class="flow${af?' af':''}" aria-label="Status: ${TRIN[t-1]}">${TRIN.map((l,i)=>`<li class="${i+1<t?'done':i+1===t?'cur':''}">${i===3&&t===4?(af?'Afbud':'Svaret'):l}${i===2&&g.aabnet&&t>=3?' <i>'+dag(g.aabnet)+'</i>':''}${i===3&&t===4&&g.svar_tid?' <i>'+dag(g.svar_tid)+'</i>':''}</li>`).join('')}</ol>`};
 async function kopierLink(g,btn){try{const j=await rpc('b_link',{kode,rid:g.id});if(!j||!j.ok){logud('Koden er skiftet. Skriv den nye.');return}
@@ -457,8 +464,9 @@ function renderS(){
  const srl=g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><span class="m">${ver(g)} · ${TRIN[trin(g)-1].toLowerCase()}${trin(g)===3?' '+dag(g.aabnet):''}</span><button class="lk w" aria-label="Send invitation til ${esc(g.name)}">Send</button></div>`;
  const noter=guests.filter(g=>g.svar_note);
  const sek=(t,list,f,tom)=>`<div class="sl"><h3>${t}<small>${list.length}</small></h3>${list.length?list.map(f).join(''):`<p class="sempty">${tom}</p>`}</div>`;
- $('#slists').innerHTML=gOK?sek('Kommer',kom,sr,'Ingen har sagt ja endnu')+sek('Mangler svar',mangler,srl,'Alle har svaret 🎉')+sek('Afbud',af,sr,'Ingen afbud')+sek('Allergier og beskeder',noter,g=>`<div class="sn"><b>${esc(g.name)}:</b> <i>${esc(g.svar_note)}</i></div>`,'Ingen beskeder endnu'):'';
+ $('#slists').innerHTML=gOK?sek('Kommer',kom,sr,'Ingen har sagt ja endnu')+sek('Mangler svar',mangler,srl,'Alle har svaret 🎉')+sek('Afbud',af,sr,'Ingen afbud')+sek('Allergier og beskeder',noter,g=>`<div class="sn"><b>${esc(g.name)}:</b> <i>${esc(g.svar_note)}</i></div>`,'Ingen beskeder endnu')+`<div class="sl kp"><h3>Kontrolpanel<small>ret status</small></h3>${[...guests].sort((a,b)=>String(a.name).localeCompare(String(b.name),'da')).map(g=>`<div class="sr" data-id="${esc(g.id)}"><span class="n">${esc(g.name)}</span><select class="kps" aria-label="Status for ${esc(g.name)}" ${ro?'disabled':''}>${Object.entries(TK).map(([k,l])=>`<option value="${k}" ${trinKey(g)===k?'selected':''}>${l}</option>`).join('')}</select></div>`).join('')}</div>`:'';
 }
+document.querySelector('#slists').addEventListener('change',e=>{const el=e.target.closest('.kps');if(!el)return;const g=guests.find(x=>x.id===el.closest('[data-id]')?.dataset.id);if(g)saetTrin(g,el.value)});
 document.querySelector('#slists').addEventListener('click',e=>{const b=e.target.closest('.lk');if(!b)return;const g=guests.find(x=>x.id===b.closest('[data-id]')?.dataset.id);if(g)kopierLink(g,b)});
 function renderK(){
  const live=guests.filter(g=>g.status!=='afbud');
@@ -513,16 +521,16 @@ $('#glist').addEventListener('click',e=>{const b=e.target.closest('.ed,.step,.lk
  const f=b.dataset.f;g[f]=Math.max(0,num(g[f])+Number(b.dataset.d));renderG();gem('gaester',g.id,bar(g))});
 function openG(g){editG=g||null;$('#dgh').textContent=g?'Redigér gæst':'Ny gæst';
  $('#g-name').value=g?.name||'';$('#g-side').value=g?.side||'Signe';$('#g-group').value=g?.group||'';
- $('#g-ad').value=g?vn(g).join(', '):'';$('#g-kid').value=g?bn(g).join(', '):'';$('#g-st').value=g?.status||'liste';
+ $('#g-ad').value=g?vn(g).join(', '):'';$('#g-kid').value=g?bn(g).join(', '):'';$('#g-st').value=g?trinKey(g):'ikke_sendt';
  $('#g-tier').value=g?.tier||'A';$('#g-contact').value=g?.contact||'';$('#g-note').value=g?.note||'';
  const d=$('#g-del');d.hidden=!g;d.textContent='Slet';d.dataset.arm='';$('#dg').showModal();$('#g-name').focus()}
 $('#addG').addEventListener('click',()=>openG(null));
 $('#fg').addEventListener('submit',async e=>{e.preventDefault();
  const nm=$('#g-name').value.trim();let vo=parseB($('#g-ad').value);const bo=parseB($('#g-kid').value);if(!vo.length&&!bo.length&&nm)vo=[nm];
  const base=editG?{...editG,personer:P(editG).map(p=>({...p}))}:{personer:[]};nyePersoner(base,vo,bo);
- const data={name:nm,side:$('#g-side').value,group:$('#g-group').value.trim(),personer:base.personer,adults:base.adults,kids:base.kids,boern:base.boern,church:base.church,spa:base.spa,status:$('#g-st').value,tier:$('#g-tier').value,contact:$('#g-contact').value.trim(),note:$('#g-note').value.trim(),created:editG?.created||Date.now()};
+ const data={name:nm,side:$('#g-side').value,group:$('#g-group').value.trim(),personer:base.personer,adults:base.adults,kids:base.kids,boern:base.boern,church:base.church,spa:base.spa,status:({ikke_sendt:'liste',sendt:'inviteret',aabnet:'inviteret',kommer:'kommer',afbud:'afbud'})[$('#g-st').value]||'liste',tier:$('#g-tier').value,contact:$('#g-contact').value.trim(),note:$('#g-note').value.trim(),created:editG?.created||Date.now()};
  if(!data.name)return;$('#dg').close();
- const id=editG?editG.id:nyId('g');guests=guests.filter(x=>x.id!==id).concat([{...data,id}]);renderG();await gem('gaester',id,data)});
+ const id=editG?editG.id:nyId('g');guests=guests.filter(x=>x.id!==id).concat([{...data,id}]);renderG();const nyT=$('#g-st').value,gl=editG?{...editG}:null,skift=!!gl&&nyT!==trinKey(gl),ok=!skift||okTrin(gl,nyT);if(skift&&!ok)data.status=gl.status;await gem('gaester',id,data);if(skift&&ok)await saetTrin({...gl,id},nyT,true)});
 $('#g-del').addEventListener('click',async e=>{const b=e.currentTarget;if(!b.dataset.arm){b.dataset.arm='1';b.textContent='Ja, slet';return}
  $('#dg').close();if(editG){guests=guests.filter(x=>x.id!==editG.id);renderG();await slet('gaester',editG.id)}});
 $('#cp').addEventListener('click',async()=>{const c=v=>String(v??'').replace(/[\t\n\r]+/g,' ');
