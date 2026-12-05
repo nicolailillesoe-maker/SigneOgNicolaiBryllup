@@ -7,30 +7,133 @@
 <meta name="theme-color" content="#E7DFD0">
 <title>Nicolai &amp; Signe · 28. august 2027</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=DM+Sans:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#E7DFD0;color:#5B2A40;font:18px/1.5 "Cormorant Garamond",Georgia,serif;padding:10px;min-height:100svh}
-.frame{background:#F4EEE3;padding:10px;max-width:600px;margin:0 auto;min-height:calc(100svh - 20px);display:flex}
-.inner{flex:1;border:1px solid #D4A59A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
-h1{font:400 clamp(48px,13vw,72px)/1.1 "Pinyon Script",cursive;margin:0}
-.d{margin:10px 0 0;font-size:18px;letter-spacing:.3em}
-.c{margin:6px 0 0;font:600 12px "DM Sans",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#8A4A33}
-.s{margin:22px 0 0;font-style:italic;font-size:22px}
-.line{width:60px;height:1px;background:#E9B96E;margin:26px auto}
-a{color:#7A5A63;font:500 12px "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid #E9B96E;padding-bottom:3px}
+/* Invitationen i Signes univers. Uden link: «Gem datoen». Med personligt link (#token): invitation A/B/C og svar. */
+:root{color-scheme:light;--plum:#5B2A40;--rust:#8A4A33;--rose:#D4A59A;--gold:#E9B96E;--paper:#F4EEE3;--card:#FBF8F2;--mut:#7A5A63;--line:#E8D6CF;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#E7DFD0;color:var(--plum);font:19px/1.5 "Cormorant Garamond",Georgia,serif;padding:10px;min-height:100svh}
+.frame{background:var(--paper);padding:10px;max-width:600px;margin:0 auto;min-height:calc(100svh - 20px);display:flex}
+.inner{flex:1;border:1px solid var(--rose);display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 22px 36px}
+h1{font:400 clamp(48px,13vw,70px)/1.1 "Pinyon Script",cursive;margin:0}
+.caps{margin:6px 0 0;font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
+.d{margin:8px 0 0;font-size:18px;letter-spacing:.3em}
+.line{width:60px;height:1px;background:var(--gold);margin:22px auto}
+.hi{margin:18px 0 0;font-size:24px;font-style:italic}
+.lead{margin:6px auto 0;max-width:380px;font-size:22px;font-style:italic;line-height:1.3}
+.date{margin:0;font-size:32px;font-weight:600;line-height:1.1}
+.blocks{display:grid;gap:18px;margin:22px 0 0;width:100%}
+@media(min-width:520px){.blocks.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.blk h2{margin:0 0 4px;font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
+.blk p{margin:0;font-size:19px;line-height:1.45}
+.spa{margin:22px 0 0;border:1px solid var(--gold);padding:14px 16px;width:100%}
+.txt{margin:20px auto 0;max-width:400px;font-size:19px}
+.rsvp{width:100%;max-width:420px;margin:26px auto 0;border-top:1px solid var(--rose);padding-top:20px}
+.rsvp h2{margin:0;font-size:26px;font-weight:600}
+.rsvp .fr{margin:2px 0 14px;font-size:16px;font-style:italic;color:var(--mut)}
+.two-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.btn{min-height:50px;border:1px solid var(--plum);border-radius:2px;background:transparent;color:var(--plum);font:500 14px var(--sans);letter-spacing:.08em;cursor:pointer;padding:0 10px}
+.btn.on,.btn.main{background:var(--plum);color:var(--paper)}
+.btn.main{width:100%;margin-top:14px;letter-spacing:.14em;text-transform:uppercase}
+.f{display:flex;flex-direction:column;gap:6px;margin-top:14px;text-align:left;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.f select,.f textarea{min-height:48px;border:1px solid var(--rose);border-radius:2px;padding:10px 12px;background:var(--card);color:var(--plum);font:400 16px var(--sans);letter-spacing:normal;text-transform:none}
+.q{margin:16px 0 6px;text-align:left;font:600 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--rust)}
+.err{color:var(--rust);font-style:italic;min-height:1.3em;margin:10px 0 0}
+.tak{margin:26px auto 0;max-width:420px;border:1px solid var(--gold);padding:18px}
+.tak p{margin:0}.tak .big{font-size:26px;font-weight:600;margin-bottom:4px}
+.link{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--mut);font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:0 0 3px;margin-top:14px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="frame"><main class="inner">
-  <svg viewBox="40 50 400 190" width="300" aria-hidden="true"><path d="M40 120Q240 200 440 120" fill="none" stroke="#5B2A40" stroke-width="1.2"/><g fill="#E9B96E"><ellipse cx="80" cy="150.4" rx="5" ry="7"/><ellipse cx="160" cy="169.6" rx="5" ry="7"/><ellipse cx="240" cy="176" rx="5" ry="7"/><ellipse cx="320" cy="169.6" rx="5" ry="7"/><ellipse cx="400" cy="150.4" rx="5" ry="7"/></g><g fill="#D4A59A"><ellipse cx="120" cy="161.6" rx="5" ry="7"/><ellipse cx="200" cy="174.4" rx="5" ry="7"/><ellipse cx="280" cy="174.4" rx="5" ry="7"/><ellipse cx="360" cy="161.6" rx="5" ry="7"/></g><path transform="translate(60 70) scale(1.4)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(420 75) scale(1.1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/><path transform="translate(240 64) scale(0.9)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(95 215) scale(0.8)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(390 225) scale(1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/></svg>
+  <svg viewBox="40 50 400 190" width="290" aria-hidden="true"><path d="M40 120Q240 200 440 120" fill="none" stroke="#5B2A40" stroke-width="1.2"/><g fill="#E9B96E"><ellipse cx="80" cy="150.4" rx="5" ry="7"/><ellipse cx="160" cy="169.6" rx="5" ry="7"/><ellipse cx="240" cy="176" rx="5" ry="7"/><ellipse cx="320" cy="169.6" rx="5" ry="7"/><ellipse cx="400" cy="150.4" rx="5" ry="7"/></g><g fill="#D4A59A"><ellipse cx="120" cy="161.6" rx="5" ry="7"/><ellipse cx="200" cy="174.4" rx="5" ry="7"/><ellipse cx="280" cy="174.4" rx="5" ry="7"/><ellipse cx="360" cy="161.6" rx="5" ry="7"/></g><path transform="translate(60 70) scale(1.4)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(420 75) scale(1.1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/><path transform="translate(240 64) scale(0.9)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(95 215) scale(0.8)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#E9B96E"/><path transform="translate(390 225) scale(1)" d="M0-8Q0 0 8 0Q0 0 0 8Q0 0-8 0Q0 0 0-8Z" fill="#D4A59A"/></svg>
   <h1>Nicolai &amp; Signe</h1>
   <p class="d">28 · 08 · 2027</p>
-  <p class="c">Vi gifter os</p>
-  <p class="s">Mere følger.</p>
-  <div class="line"></div>
-  <a href="liste/">Til Nicolai og Signe</a>
+  <p class="caps">Vi gifter os</p>
+
+  <section id="gem">
+    <p class="lead" style="margin-top:20px">Mere følger.</p>
+    <div class="line"></div>
+    <a class="link" href="liste/">Til Nicolai og Signe</a>
+  </section>
+
+  <section id="inv" hidden style="width:100%">
+    <p class="hi" id="hi"></p>
+    <p class="lead">Kom til fest, hvor sommeren og efteråret mødes.</p>
+    <div class="line"></div>
+    <p class="date">Lørdag 28. august 2027</p>
+    <div class="blocks" id="blocks"></div>
+    <div class="spa" id="spa" hidden><div class="blk"><h2>Søndag 29. august · Spa i Sverige</h2><p>Dagen efter tager vi den nærmeste familie med på spa med overnatning og middag om aftenen.</p></div></div>
+    <p class="txt">Vi fejrer dagen med bobler, canapéer og god musik, på benene og i godt selskab. Kom og bliv hele aftenen.</p>
+    <p class="txt" id="voksne" style="margin-top:8px;font-style:italic;color:var(--mut)">Dagen er for de voksne. Kun vores egne børn er med.</p>
+
+    <div class="rsvp" id="rsvp">
+      <h2 id="rq">Kan I komme?</h2>
+      <p class="fr">Svar senest 1. juni 2027</p>
+      <div class="two-btn"><button class="btn" id="ja" type="button">Vi kommer</button><button class="btn" id="nej" type="button">Vi kan desværre ikke</button></div>
+      <div id="jaflt" hidden>
+        <label class="f" id="antal-l">Hvor mange kommer?<select id="antal"></select></label>
+        <div id="spaq" hidden><p class="q">Med til spa søndag?</p><div class="two-btn"><button class="btn" id="spa-ja" type="button">Ja, gerne</button><button class="btn" id="spa-nej" type="button">Nej tak</button></div></div>
+      </div>
+      <label class="f">Allergier eller andet, vi skal vide<textarea id="note" rows="2" maxlength="500"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn main" id="send" type="button">Send svar</button>
+    </div>
+    <div class="tak" id="tak" hidden><p class="big" id="tak-h"></p><p id="tak-p"></p><button class="link" id="ret" type="button">Ret svar</button></div>
+  </section>
+
+  <section id="fejl" hidden><p class="lead" style="margin-top:20px">Linket virker desværre ikke.</p><p class="txt">Skriv til Nicolai eller Signe, så sender vi et nyt.</p></section>
 </main></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const API='https://ybwolopmncdwsynnmubg.supabase.co/rest/v1/rpc/',KEY='sb_publishable_LtXnkkAJ1xfcizTbsv_zUA_fh-d8fAz';
+const VIELSE_KL=''; // fx 'Kl. 15.00', når kirken har bekræftet
+const tok=decodeURIComponent((location.hash||'').slice(1));
+let inv=null,valg=null,spaValg=null;
+async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+ let j=null;try{j=await r.json()}catch{}if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function blk(h,lines){const d=el('div','blk');d.append(el('h2',null,h));const p=el('p');lines.forEach((l,i)=>{if(i)p.append(document.createElement('br'));p.append(l)});d.append(p);return d}
+const ene=()=>((inv.adults||0)+(inv.kids||0))<=1;
+function vis(){
+ const n=(inv.adults||0)+(inv.kids||0),en=ene();
+ $('#hi').textContent='Kære '+inv.name;
+ const b=$('#blocks');b.innerHTML='';
+ if(inv.church){b.classList.add('two');b.append(blk('Vielse',[VIELSE_KL||'Tidspunkt følger','Tiny Church','Nordhavn']),blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']))}
+ else{b.classList.remove('two');b.append(blk('Fest',['Kl. 16–22','Nordhus','Århusgade 124A, Nordhavn']),el('p','txt','Vi bliver viet i en lille kreds i Tiny Church og glæder os til at fejre det med '+(en?'dig':'jer')+' på Nordhus fra kl. 16.'))}
+ $('#spa').hidden=!inv.spa;$('#voksne').hidden=(inv.kids||0)>0;
+ $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
+ $('#ja').textContent=en?'Jeg kommer':'Vi kommer';$('#nej').textContent=en?'Jeg kan desværre ikke':'Vi kan desværre ikke';
+ const s=$('#antal');s.innerHTML='';for(let i=1;i<=Math.max(1,n);i++)s.append(new Option(i===1?'1 person':i+' personer',String(i)));s.value=String(Math.max(1,n));
+ $('#antal-l').hidden=n<=1;$('#spaq').hidden=!inv.spa;
+ if(inv.svar){valg=inv.svar;spaValg=inv.svar_spa||null;if(inv.svar==='ja'&&inv.svar_antal!=null)s.value=String(Math.max(1,inv.svar_antal));$('#note').value=inv.svar_note||'';tak()}
+ knapper()}
+function knapper(){$('#ja').classList.toggle('on',valg==='ja');$('#nej').classList.toggle('on',valg==='nej');$('#jaflt').hidden=valg!=='ja';
+ $('#spa-ja').classList.toggle('on',spaValg==='ja');$('#spa-nej').classList.toggle('on',spaValg==='nej')}
+function tak(){const en=ene();$('#rsvp').hidden=true;$('#tak').hidden=false;
+ if(valg==='ja'){$('#tak-h').textContent='Tak! Vi glæder os.';$('#tak-p').textContent='Vi ses den 28. august'+(inv.spa&&spaValg==='ja'?' og på spa søndag.':'.')}
+ else{$('#tak-h').textContent='Tak for svaret';$('#tak-p').textContent=(en?'Du':'I')+' bliver savnet. Vi skåler for '+(en?'dig':'jer')+'.'}}
+$('#ja').addEventListener('click',()=>{valg='ja';knapper()});
+$('#nej').addEventListener('click',()=>{valg='nej';knapper()});
+$('#spa-ja').addEventListener('click',()=>{spaValg='ja';knapper()});
+$('#spa-nej').addEventListener('click',()=>{spaValg='nej';knapper()});
+$('#ret').addEventListener('click',()=>{$('#tak').hidden=true;$('#rsvp').hidden=false;knapper()});
+$('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent='';
+ if(!valg){e.textContent='Vælg først, om '+(ene()?'du':'I')+' kommer.';return}
+ if(valg==='ja'&&inv.spa&&!spaValg){e.textContent='Svar også på spa søndag.';return}
+ const b=$('#send');b.disabled=true;
+ try{const j=await rpc('b_svar',{token:tok,svar:valg,antal:valg==='ja'?Number($('#antal').value):0,note:$('#note').value.trim(),spa:valg==='ja'&&inv.spa?spaValg:null});
+  if(!j||!j.ok){e.textContent='Linket virker ikke længere. Skriv til os.';return}
+  inv.svar=valg;inv.svar_spa=spaValg;tak()}
+ catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}});
+(async()=>{if(!tok)return;$('#gem').hidden=true;
+ try{const j=await rpc('b_inv',{token:tok});if(!j||!j.ok){$('#fejl').hidden=false;return}inv=j;$('#inv').hidden=false;vis()}
+ catch{$('#fejl').hidden=false;$('#fejl .lead').textContent='Siden kan ikke hentes lige nu.';$('#fejl .txt').textContent='Prøv igen om lidt.'}})();
+}
+</script>
 </body>
 </html>
