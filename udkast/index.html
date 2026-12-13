@@ -172,7 +172,7 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
   opdelt=new Set(pl.map(p=>{const a=svar?(ps[p.id]||{}):{kommer:true,fest:true,kirke:p.kirke,spa:p.spa};return [!!a.kommer,!!(p.kirke&&a.kirke),a.fest!==false,!!(p.spa&&a.spa)].join()})).size>1;navne=true}
  else{const x={navn:''};ja=fest=svar&&valg!=='ja'?[]:[x];kir=inv.church?fest:[];spa=inv.spa&&(!svar||spaValg==='ja')?fest:[];opdelt=false;navne=false}
  if(!ja.length){$('#prog').hidden=true;return}
- $('#prog-h').textContent=!navne?(ene()?'Dit program':'Jeres program'):pl.length===1?'Dit program':'Program for '+ogL(ja.map(p=>p.navn));
+ $('#prog-h').textContent=(navne?pl.length===1:ene())?'Dit program':'Jeres program';
  const pt=(t,h,sub,om,ps2)=>{const d=el('div','pt');d.append(el('b',null,t));const x=el('div',null,h);x.append(el('small',null,sub));if(om)x.append(el('span','om',om));if(ps2&&opdelt){const w=el('div','who');ps2.forEach(p=>w.append(el('span',null,p.navn)));x.append(w)}d.append(x);return d};
  if(svar&&opdelt){const harSpa=pl.some(p=>p.spa),t=el('table','hvem');const hr=el('tr');['','Vielse','Fest',...(harSpa?['Spa']:[])].forEach(h=>hr.append(el('th',null,h)));t.append(hr);
   pl.forEach(p=>{const r=el('tr'),a=ps[p.id]||{};r.append(el('td','hn',p.navn));
