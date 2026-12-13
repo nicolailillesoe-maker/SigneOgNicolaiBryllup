@@ -466,7 +466,7 @@ function renderG(){
 const CAP=50;
 const ver=g=>nS(g)?'A':nK(g)?'B':'C';
 const TRIN=['Ikke sendt','Sendt','Åbnet','Svaret'];
-const invTekst=(g,url)=>{const en=pers(g)<=1;return `Kære ${g.name}\n\nVi gifter os lørdag den 28. august 2027 og håber, at ${en?'du':'I'} vil fejre dagen med os ❤️\n\nHer er ${en?'din':'jeres'} invitation – ${en?'du':'I'} kan også svare på siden:\n${url}\n\nKærlig hilsen\nSigne & Nicolai`};
+const invTekst=(g,url)=>{const en=pers(g)<=1;return `Kære ${g.name}\n\nVi gifter os lørdag den 28. august 2027 og håber, at ${en?'du':'I'} vil fejre dagen med os ❤️\n\nHer er ${en?'din':'jeres'} invitation – ${en?'du':'I'} kan også svare på siden:\n${url}\n\nKærlig hilsen\nSigne og Nicolai`};
 const tlfNorm=v=>{let t=String(v||'').replace(/[^\d+]/g,'');if(/^\d{8}$/.test(t))t='+45'+t;if(/^0045\d{8}$/.test(t))t='+'+t.slice(2);return t.slice(0,16)};
 const GENVEJ='Bryllup invitationer';
 const TK={ikke_sendt:'Ikke sendt',sendt:'Sendt',aabnet:'Åbnet',kommer:'Svaret: kommer',afbud:'Svaret: afbud'};
