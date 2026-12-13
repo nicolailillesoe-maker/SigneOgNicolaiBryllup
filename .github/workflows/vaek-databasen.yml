@@ -26,7 +26,6 @@ jobs:
           done
           echo "Databasen svarede ikke efter 6 forsøg"; exit 1
       - name: Månedligt tidsstempel, så opgaven forbliver tændt
-        if: github.event_name == 'workflow_dispatch' || startsWith(github.event.schedule, '17 5') && format('{0}', github.run_attempt) == '1'
         run: |
           if [ "$(date -u +%d)" != "01" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then exit 0; fi
           git clone --depth 1 "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" repo
