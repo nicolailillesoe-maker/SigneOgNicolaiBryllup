@@ -199,7 +199,7 @@ function visP(){const box=$('#plist');box.innerHTML='';
   d.append(row('fest','Fejring'));
   if(p.spa)d.append(row('spa','Spa søndag'));
   box.append(d)});
- if(PL().some(p=>p.spa)){const v=el('div','vaer');v.append(el('p','q','Værelse på Hotel Skansen'));if(!spaJa())v.append(el('p','vs',PL().length===1?'Vælg, hvis du siger ja til spa.':'Vælg, hvis I siger ja til spa.'));
+ if(spaJa()){const v=el('div','vaer');v.append(el('p','q','Værelse på Hotel Skansen'));
   const rb=(k,h,sm)=>{const b=el('button','btn'+(vaer===k?' on':''),h);b.type='button';b.dataset.r=k;b.append(el('small',null,sm));return b};
   v.append(rb('tennis','Tennispavillon','Inkluderet'),rb('hav','Havudsigt','+999 SEK – betales selv'));box.append(v)}}
 function vis(){
