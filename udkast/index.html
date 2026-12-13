@@ -114,7 +114,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
 
   <section id="inv" hidden style="width:100%">
     <p class="hi" id="hi"></p>
-    <p class="lead">Kom til fest, hvor sommeren og efteråret mødes.</p>
+    <p class="lead" id="intro">Den sidste weekend i august siger vi ja til hinanden – og vi håber, at I vil være med til at fejre os.</p>
 
     <section class="prog" id="prog" aria-label="Program">
       <h2 id="prog-h">Program</h2>
@@ -205,6 +205,7 @@ function vis(){
  const n=(inv.adults||0)+(inv.kids||0),en=ene();
  $('#hi').textContent='Kære '+inv.name;
  PM=PL().length>0;
+ $('#intro').textContent='Den sidste weekend i august siger vi ja til hinanden – og vi håber, at '+((PM?PL().length===1:en)?'du':'I')+' vil være med til at fejre os.';
  if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
  $('#ja').textContent=en?'Jeg kommer':'Vi kommer';$('#nej').textContent=en?'Jeg kan desværre ikke':'Vi kan desværre ikke';
