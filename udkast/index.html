@@ -164,7 +164,7 @@ const spaJa=()=>PL().some(p=>p.spa&&ps[p.id]?.spa===true);
 const VAER={tennis:'Tennispavillon',hav:'Havudsigt'};
 const mangler=()=>{const sp=inv.svar_p&&typeof inv.svar_p==='object'?inv.svar_p:null;if(!sp||!inv.svar)return [];return PL().filter(p=>{const v=sp[p.id];return !v||(v.kommer&&p.spa&&typeof v.spa!=='boolean')})};
 const ogL=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' og '+a[a.length-1];
-function hvad(p){return [p.kirke?'Vielse':'',  'fest', p.spa?'spa søndag':''].filter(Boolean).join(' · ')}
+function hvad(p){return [p.kirke?'Vielse':'',  'fejring', p.spa?'spa søndag':''].filter(Boolean).join(' · ')}
 function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),svar=mode==='svar';
  let fest,kir,spa,opdelt,navne;
  let ja;
@@ -174,17 +174,17 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
  if(!ja.length){$('#prog').hidden=true;return}
  $('#prog-h').textContent=(navne?pl.length===1:ene())?'Dit program':'Jeres program';
  const pt=(t,h,sub,om,ps2)=>{const d=el('div','pt');d.append(el('b',null,t));const x=el('div',null,h);x.append(el('small',null,sub));if(om)x.append(el('span','om',om));if(ps2&&opdelt){const w=el('div','who');ps2.forEach(p=>w.append(el('span',null,p.navn)));x.append(w)}d.append(x);return d};
- if(svar&&opdelt){const harSpa=pl.some(p=>p.spa),t=el('table','hvem');const hr=el('tr');['','Vielse','Fest',...(harSpa?['Spa']:[])].forEach(h=>hr.append(el('th',null,h)));t.append(hr);
+ if(svar&&opdelt){const harSpa=pl.some(p=>p.spa),t=el('table','hvem');const hr=el('tr');['','Vielse','Fejring',...(harSpa?['Spa']:[])].forEach(h=>hr.append(el('th',null,h)));t.append(hr);
   pl.forEach(p=>{const r=el('tr'),a=ps[p.id]||{};r.append(el('td','hn',p.navn));
    if(!a.kommer){const c=el('td','nej','Kommer ikke');c.colSpan=harSpa?3:2;r.append(c)}
    else{const v=(ok,tx)=>el('td',ok?'ja':'nej',tx||(ok?'✓':'–'));r.append(p.kirke?(a.kirke?v(true):v(false,'Nej tak')):v(false),a.fest!==false?v(true):v(false,'Nej tak'));if(harSpa)r.append(p.spa?(a.spa?v(true):v(false,'Nej tak')):v(false))}
    t.append(r)});box.append(t)}
  box.append(el('p','dg','Lørdag 28. august 2027'));
  if(kir.length)box.append(pt(VIELSE_KL||'Tidspunkt følger','Vielse','Tiny Church, Nordhavn','',kir));
- if(fest.length)box.append(pt('16–22','Fest','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet reception med bobler, små retter og god musik.',fest));
+ if(fest.length)box.append(pt('16–22','Fejring','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet fejring med bobler, små retter og god musik.',fest));
  if(spa.length){box.append(el('p','dg','Søndag 29. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Reservér dagen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':''),spa))}
  const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
- const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Nicolai & Signes bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+(fest.length?'Fest på Nordhus kl. 16–22. ':'')+'signeognicolai.dk','END:VEVENT']];
+ const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Nicolai & Signes bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+(fest.length?'Fejring på Nordhus kl. 16–22. ':'')+'signeognicolai.dk','END:VEVENT']];
  if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa på Hotel Skansen med Nicolai & Signe','LOCATION:Hotel Skansen\\, Båstad','DESCRIPTION:Tidspunkt følger. signeognicolai.dk','END:VEVENT']);
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//signeognicolai.dk//DA','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n');
  $('#kal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#prog').hidden=false}
@@ -195,7 +195,7 @@ function visP(){const box=$('#plist');box.innerHTML='';
    const bn=el('button','btn'+(a[k]===false?' on':''),'Nej tak');bn.type='button';bn.dataset.e=k;bn.dataset.x='nej';bn.setAttribute('aria-label',p.navn+': nej tak til '+navn.toLowerCase());
    r.append(bj,bn);return r};
   if(p.kirke)d.append(row('kirke','Vielse'));
-  d.append(row('fest','Fest'));
+  d.append(row('fest','Fejring'));
   if(p.spa)d.append(row('spa','Spa søndag'));
   box.append(d)});
  if(spaJa()){const v=el('div','vaer');v.append(el('p','q','Værelse på Hotel Skansen'));
@@ -223,7 +223,7 @@ function tak(){const en=ene();$('#rsvp').hidden=true;$('#tak').hidden=false;prog
  if(PM){const ja=PL().filter(p=>ps[p.id]?.kommer),sp=PL().filter(p=>ps[p.id]?.kommer&&ps[p.id]?.spa);
   if(ja.length){$('#tak-h').textContent=PL().length===1?'Tak for dit svar!':'Tak for jeres svar!';const lo=ja.filter(p=>ps[p.id].fest||(p.kirke&&ps[p.id].kirke)),hvem=a=>a.length===PL().length?(PL().length===1?'dig':'jer'):ogL(a.map(p=>p.navn));
    const ki=lo.filter(p=>p.kirke&&ps[p.id].kirke),fe=lo.filter(p=>ps[p.id].fest),ens=[ki,fe].every(x=>!x.length||x.length===lo.length)&&(!sp.length||(sp.length===lo.length&&sp.every(p=>lo.includes(p))));
-   const hva=ogL([ki.length?'vielse':'',fe.length?'reception':''].filter(Boolean));
+   const hva=ogL([ki.length?'vielse':'',fe.length?'fejring':''].filter(Boolean));
    $('#tak-p').textContent=!lo.length?'Vi glæder os til at se '+hvem(sp)+' til spa søndag.':ens?'Vi glæder os til at se '+hvem(lo)+' til '+hva+' den 28. august'+(sp.length?' og til spa dagen efter':'')+'.':'Vi glæder os til at se '+hvem(lo)+' den 28. august'+(sp.length?' og '+hvem(sp)+' til spa dagen efter':'')+'.'}
   else{$('#tak-h').textContent='Tak for svaret';$('#tak-p').textContent=(en?'Du':'I')+' bliver savnet. Vi skåler for '+(en?'dig':'jer')+'.'}return}
  if(valg==='ja'){$('#tak-h').textContent='Tak! Vi glæder os.';$('#tak-p').textContent='Vi ses den 28. august'+(inv.spa&&spaValg==='ja'?' og på spa søndag.':'.')}
