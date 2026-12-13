@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#E7DFD0">
+<title>Hotel Skansen · Nicolai &amp; Signe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Libre+Caslon+Display&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Status på spa-tilmeldingerne til Hotel Skansen. Adgang kun med det hemmelige link (#token). */
+:root{color-scheme:light;--plum:#5B2A40;--rust:#8A4A33;--rose:#D4A59A;--gold:#E9B96E;--paper:#F4EEE3;--card:#FBF8F2;--mut:#7A5A63;--line:#E8D6CF;--sage:#6F8466;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#E7DFD0;color:var(--plum);font:18px/1.45 "Cormorant Garamond",Georgia,serif;padding:10px;min-height:100svh}
+.frame{background:var(--paper);padding:10px;max-width:760px;margin:0 auto;min-height:calc(100svh - 20px);display:flex}
+.inner{flex:1;border:1px solid var(--rose);padding:26px 18px 32px}
+.caps{margin:0;text-align:center;font:600 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--rust)}
+h1{margin:8px 0 0;text-align:center;font:400 clamp(34px,9vw,52px)/1.1 "Libre Caslon Display",Georgia,serif}
+.sub{margin:6px 0 0;text-align:center;font-size:20px;font-style:italic}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0 0}
+@media(min-width:620px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.t{background:var(--card);border:1px solid var(--line);padding:12px;text-align:center}
+.t b{display:block;font:600 30px/1.1 "Cormorant Garamond",serif}
+.t span{font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.t small{display:block;margin-top:2px;font:500 12px var(--sans);color:var(--mut)}
+.t.hl{border-color:var(--gold)}
+h2{margin:26px 0 8px;font:600 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+h2 small{margin-left:6px;color:var(--mut)}
+.r{background:var(--card);border:1px solid var(--line);padding:12px 14px;margin-top:8px}
+.r .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.r .n{font-size:21px;font-weight:600;line-height:1.2}
+.r .ty{flex:none;font:600 11px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--plum);border:1px solid var(--rose);border-radius:999px;padding:3px 10px}
+.r .ty.hav{background:var(--plum);color:var(--paper);border-color:var(--plum)}
+.r .ps{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.p{font:500 13px var(--sans);border-radius:999px;padding:3px 10px;border:1px solid var(--line)}
+.p.ja{background:var(--sage);border-color:var(--sage);color:#fff}
+.p.nej{color:var(--mut);text-decoration:line-through}
+.p.mangler{color:var(--rust);border-color:var(--gold)}
+.r .note{margin:8px 0 0;font:400 14px var(--sans);color:var(--plum);background:var(--paper);padding:6px 10px;border-left:2px solid var(--gold)}
+.tom{font-style:italic;color:var(--mut);margin:6px 0 0}
+.foot{margin:24px 0 0;text-align:center;font:500 12px var(--sans);color:var(--mut)}
+.foot button{margin-left:6px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--plum);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 0}
+.msg{margin:30px 0 0;text-align:center;font-size:22px;font-style:italic}
+</style>
+</head>
+<body>
+<div class="frame"><main class="inner">
+  <p class="caps">Hotel Skansen · Båstad</p>
+  <h1>Nicolai &amp; Signe</h1>
+  <p class="sub">Spa 29.–30. august 2027 · status på tilmeldingerne</p>
+  <p class="msg" id="msg">Henter …</p>
+  <div id="ud" hidden>
+    <div class="tiles" id="tiles"></div>
+    <div id="lister"></div>
+    <p class="foot">Opdateret <span id="tid"></span><button id="opd" type="button">Opdater</button></p>
+  </div>
+</main></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const API='https://ybwolopmncdwsynnmubg.supabase.co/rest/v1/rpc/',KEY='sb_publishable_LtXnkkAJ1xfcizTbsv_zUA_fh-d8fAz';
+const tok=decodeURIComponent((location.hash||'').slice(1));
+const VAER={tennis:'Tennispavillon',hav:'Havudsigt'};
+async function rpc(fn,body,venter){const pause=[2,3,5,8,10,12,15];for(let i=0;;i++){let r=null,j=null;
+ try{r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});try{j=await r.json()}catch{}}catch{r=null}
+ if(r&&r.ok)return j;
+ if(r&&r.status<500)throw new Error((j&&j.message)||('HTTP '+r.status));
+ if(i>=pause.length)throw new Error(r?'HTTP '+r.status:'net');
+ if(venter)venter(i);await new Promise(o=>setTimeout(o,pause[i]*1000))}}
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const tile=(n,l,sm,hl)=>{const t=el('div','t'+(hl?' hl':''));t.append(el('b',null,String(n)),el('span',null,l));if(sm)t.append(el('small',null,sm));return t};
+function vis(j){
+ const rum=(j.vaerelser||[]).map(r=>{const ps=r.personer||[];const st=ps.some(p=>p.svar==='ja')?'ja':ps.every(p=>p.svar==='nej')?'nej':'mangler';return {...r,ps,st}});
+ const ja=rum.filter(r=>r.st==='ja'),ma=rum.filter(r=>r.st==='mangler'),nej=rum.filter(r=>r.st==='nej');
+ const pj=rum.reduce((s,r)=>s+r.ps.filter(p=>p.svar==='ja').length,0),pm=rum.reduce((s,r)=>s+r.ps.filter(p=>p.svar==='mangler').length,0);
+ const te=ja.filter(r=>r.vaerelse==='tennis').length,ha=ja.filter(r=>r.vaerelse==='hav').length,uv=ja.length-te-ha;
+ const T=$('#tiles');T.innerHTML='';
+ T.append(tile(ja.length,'Værelser bekræftet',`${te} tennis · ${ha} havudsigt`+(uv?` · ${uv} ikke valgt`:''),true),tile(pj,'Gæster bekræftet',pj===1?'person':'personer'),tile(pm,'Mangler svar',`${ma.length} ${ma.length===1?'værelse':'værelser'} venter`),tile(nej.length,'Afbud',nej.length===1?'invitation':'invitationer'));
+ const L=$('#lister');L.innerHTML='';
+ const kort=r=>{const d=el('div','r');const top=el('div','top');const jn=r.ps.filter(p=>p.svar==='ja').map(p=>p.navn);top.append(el('span','n',r.st==='ja'?(jn.length<2?jn[0]:jn.slice(0,-1).join(', ')+' og '+jn[jn.length-1]):r.navn));if(r.st==='ja'){const ty=el('span','ty'+(r.vaerelse==='hav'?' hav':''),VAER[r.vaerelse]||'Værelse ikke valgt');top.append(ty)}d.append(top);
+  const ps=el('div','ps');r.ps.forEach(p=>ps.append(el('span','p '+p.svar,p.navn+(p.svar==='mangler'?' · mangler svar':''))));d.append(ps);
+  if(r.note)d.append(el('p','note','Bemærkning: '+r.note));return d};
+ const sek=(h,list,tom)=>{const x=el('h2',null,h);x.append(el('small',null,String(list.length)));L.append(x);if(!list.length)L.append(el('p','tom',tom));list.forEach(r=>L.append(kort(r)))};
+ sek('Bekræftede værelser',ja,'Ingen bekræftet endnu.');sek('Mangler svar',ma,'Alle har svaret.');if(nej.length)sek('Afbud',nej,'');
+ $('#tid').textContent=(j.tid||'').replace(/^(\d{4})-(\d\d)-(\d\d) /,(m,y,mo,d)=>Number(d)+'/'+Number(mo)+'-'+y+' kl. ');
+ $('#msg').hidden=true;$('#ud').hidden=false}
+async function hent(){if(!tok||tok.length<20){$('#msg').textContent='Siden kræver et personligt link.';return}
+ try{const j=await rpc('b_hotel',{token:tok},()=>{$('#msg').hidden=false;$('#msg').textContent='Henter … et øjeblik.'});if(!j||!j.ok){$('#ud').hidden=true;$('#msg').hidden=false;$('#msg').textContent='Linket virker desværre ikke.';return}vis(j)}
+ catch{$('#msg').hidden=false;$('#msg').textContent='Siden kan ikke hentes lige nu – prøv igen om lidt.'}}
+$('#opd').addEventListener('click',hent);
+hent();
+}
+</script>
+</body>
+</html>
