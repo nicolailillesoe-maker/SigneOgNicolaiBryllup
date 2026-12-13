@@ -130,6 +130,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     </section>
   </section>
 
+  <section id="hent" hidden><p class="lead" style="margin-top:20px">Vi henter jeres invitation …</p><p class="txt">Et øjeblik.</p></section>
   <section id="fejl" hidden><p class="lead" style="margin-top:20px">Linket virker desværre ikke.</p><p class="txt">Skriv til Nicolai eller Signe, så sender vi et nyt.</p></section>
 </main></div>
 
@@ -140,8 +141,12 @@ const API='https://ybwolopmncdwsynnmubg.supabase.co/rest/v1/rpc/',KEY='sb_publis
 const VIELSE_KL=''; // fx 'Kl. 15.00', når kirken har bekræftet
 const tok=decodeURIComponent((location.hash||'').slice(1));
 let inv=null,valg=null,spaValg=null,PM=false,ps={};
-async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
- let j=null;try{j=await r.json()}catch{}if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));return j}
+async function rpc(fn,body,venter){const pause=[2,3,5,8,10,12,15];for(let i=0;;i++){let r=null,j=null;
+ try{r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});try{j=await r.json()}catch{}}catch{r=null}
+ if(r&&r.ok)return j;
+ if(r&&r.status<500)throw new Error((j&&j.message)||('HTTP '+r.status));
+ if(i>=pause.length)throw new Error(r?'HTTP '+r.status:'net');
+ if(venter)venter(i);await new Promise(o=>setTimeout(o,pause[i]*1000))}}
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 function blk(h,lines){const d=el('div','blk');d.append(el('h2',null,h));const p=el('p');lines.forEach((l,i)=>{if(i)p.append(document.createElement('br'));p.append(l)});d.append(p);return d}
 const ene=()=>((inv.adults||0)+(inv.kids||0))<=1;
@@ -218,7 +223,7 @@ $('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent=''
  if(PM){const mangler=PL().filter(p=>typeof ps[p.id]?.kommer!=='boolean');if(mangler.length){e.textContent='Svar for '+ogL(mangler.map(p=>p.navn))+'.';return}
   const spm=PL().filter(p=>p.spa&&ps[p.id].kommer&&typeof ps[p.id].spa!=='boolean');if(spm.length){e.textContent='Svar på spa for '+ogL(spm.map(p=>p.navn))+'.';return}
   const body={};PL().forEach(p=>{body[p.id]={kommer:ps[p.id].kommer,spa:p.spa&&ps[p.id].kommer?!!ps[p.id].spa:null}});const b=$('#send');b.disabled=true;
-  try{const j=await rpc('b_svar',{token:tok,svar:null,antal:null,note:$('#note').value.trim(),spa:null,personer:body});if(!j||!j.ok){e.textContent='Linket virker ikke længere. Skriv til os.';return}
+  try{const j=await rpc('b_svar',{token:tok,svar:null,antal:null,note:$('#note').value.trim(),spa:null,personer:body},()=>{e.textContent='Et øjeblik …'});if(!j||!j.ok){e.textContent='Linket virker ikke længere. Skriv til os.';return}
    inv.svar=Object.values(body).some(v=>v.kommer)?'ja':'nej';inv.svar_p={};PL().forEach(p=>{inv.svar_p[p.id]={kommer:body[p.id].kommer,spa:body[p.id].kommer&&p.spa?body[p.id].spa:null}});$('#nyt').hidden=true;tak()}catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}return}
  if(!valg){e.textContent='Vælg først, om '+(ene()?'du':'I')+' kommer.';return}
  if(valg==='ja'&&inv.spa&&!spaValg){e.textContent='Svar også på spa søndag.';return}
@@ -228,8 +233,8 @@ $('#send').addEventListener('click',async()=>{const e=$('#err');e.textContent=''
   inv.svar=valg;inv.svar_spa=spaValg;tak()}
  catch{e.textContent='Det gik ikke lige nu. Prøv igen om lidt.'}finally{b.disabled=false}});
 (async()=>{if(!tok)return;$('#gem').hidden=true;$('#stdcap').hidden=true;$('#dkort').hidden=false;
- try{const j=await rpc('b_inv',{token:tok});if(!j||!j.ok){$('#fejl').hidden=false;return}inv=j;$('#inv').hidden=false;vis()}
- catch{$('#fejl').hidden=false;$('#fejl .lead').textContent='Siden kan ikke hentes lige nu.';$('#fejl .txt').textContent='Prøv igen om lidt.'}})();
+ try{const j=await rpc('b_inv',{token:tok},()=>{$('#hent').hidden=false});$('#hent').hidden=true;if(!j||!j.ok){$('#fejl').hidden=false;return}inv=j;$('#inv').hidden=false;vis()}
+ catch{$('#hent').hidden=true;$('#fejl').hidden=false;$('#fejl .lead').textContent='Siden kan ikke hentes lige nu.';$('#fejl .txt').textContent='Prøv igen om lidt.'}})();
 }
 </script>
 </body>

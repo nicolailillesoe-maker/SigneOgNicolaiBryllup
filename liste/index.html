@@ -633,9 +633,12 @@ const API='https://ybwolopmncdwsynnmubg.supabase.co/rest/v1/rpc/',KEY='sb_publis
 let kode='',harKode=true,poll=null;
 try{kode=localStorage.getItem(LK)||sessionStorage.getItem(LK)||''}catch{}
 const nyId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-async function rpc(fn,body){const r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
- let j=null;try{j=await r.json()}catch{}
- if(!r.ok){const e=new Error((j&&j.message)||('HTTP '+r.status));e.m=j&&j.message;throw e}return j}
+async function rpc(fn,body,venter){const pause=[2,3,5,8,10,12,15];for(let i=0;;i++){let r=null,j=null;
+ try{r=await fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});try{j=await r.json()}catch{}}catch{r=null}
+ if(r&&r.ok)return j;
+ if(r&&r.status<500)throw new Error((j&&j.message)||('HTTP '+r.status));
+ if(i>=pause.length)throw new Error(r?'HTTP '+r.status:'net');
+ if(venter)venter(i);await new Promise(o=>setTimeout(o,pause[i]*1000))}}
 async function hent(){try{const j=await rpc('b_hent',{kode});if(!j||!j.ok)return 'kode';
  guests=Array.isArray(j.gaester)?j.gaester:[];tasks=Array.isArray(j.opgaver)?j.opgaver:[];gOK=tOK=true;msg('');render();return 'ok'}
  catch(e){return e.m==='laast'?'laast':'net'}}
