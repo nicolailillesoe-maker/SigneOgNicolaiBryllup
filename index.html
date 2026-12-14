@@ -198,7 +198,7 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
  box.append(el('p','dg','Lørdag 28. august 2027'));
  if(kir.length)box.append(pt(VIELSE_KL||'Tidspunkt følger','Vielse','Tiny Church, Nordhavn','',kir));
  if(fest.length)box.append(pt('16–22','Fejring','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet fejring med bobler, små retter og god musik.',fest));
- if(spa.length){box.append(el('p','dg','Søndag 29. – mandag 30. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er for egen regning.')+' Vi giver lidt vin til middagen søndag, men ellers er drikkevarer for egen regning.',spa))}
+ if(spa.length){box.append(el('p','dg','Søndag 29. – mandag 30. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Der er også morgenmad mandag og adgang til spa begge dage.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er for egen regning.')+' Vi giver lidt vin til middagen søndag, men ellers er drikkevarer for egen regning.',spa))}
  $('#prog').hidden=false}
 function visP(){const box=$('#plist');box.innerHTML='';
  PL().forEach(p=>{const a=ps[p.id]||{};const d=el('div','pp');d.dataset.pid=p.id;d.append(el('div','pn',p.navn));
