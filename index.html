@@ -32,6 +32,9 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
 .txt{margin:20px auto 0;max-width:400px;font-size:19px}
 .rsvp{width:100%;max-width:420px;margin:26px auto 0;border-top:1px solid var(--rose);padding-top:20px}
 .rsvp h2{margin:0;font-size:26px;font-weight:600}
+.rsvp .frist{display:inline-block;margin:10px auto 16px;padding:8px 22px 10px;border:1px solid var(--gold);background:var(--card);text-align:center}
+.rsvp .frist span{display:block;font:600 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--rust)}
+.rsvp .frist b{display:block;font-size:24px;font-weight:600;line-height:1.2;color:var(--plum)}
 .rsvp .fr{margin:2px 0 14px;font-size:16px;font-style:italic;color:var(--mut)}
 .two-btn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .btn{min-height:50px;border:1px solid var(--plum);border-radius:2px;background:transparent;color:var(--plum);font:500 14px var(--sans);letter-spacing:.08em;cursor:pointer;padding:0 10px}
@@ -136,7 +139,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <div class="rsvp" id="rsvp">
       <p class="nyt" id="nyt" hidden></p>
       <h2 id="rq">Kan I komme?</h2>
-      <p class="fr" id="frist1">Svar senest 1. juni 2027</p>
+      <p class="frist"><span>Svar senest</span><b id="frist1">1. juni 2027</b></p>
       <div id="plist"></div>
       <div class="two-btn" id="samlet"><button class="btn" id="ja" type="button">Vi kommer</button><button class="btn" id="nej" type="button">Vi kan desværre ikke</button></div>
       <div id="jaflt" hidden>
@@ -222,7 +225,7 @@ function vis(){
  const n=(inv.adults||0)+(inv.kids||0),en=ene();
  $('#hi').textContent='Kære '+inv.name;
  PM=PL().length>0;
- {const fr=inv.gruppe==='Nærmeste familie'?'1. marts 2027':'1. juni 2027';$('#frist1').textContent='Svar senest '+fr;$('#frist2').textContent='Svarfrist '+fr+' – indtil da kan svaret rettes her.'}
+ {const fr=inv.gruppe==='Nærmeste familie'?'1. marts 2027':'1. juni 2027';$('#frist1').textContent=fr;$('#frist2').textContent='Svarfrist '+fr+' – indtil da kan svaret rettes her.'}
  $('#intro').textContent='Den sidste weekend i august siger vi ja til hinanden – og vi håber, at '+((PM?PL().length===1:en)?'du':'I')+' vil være med til at fejre os.';
  if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
