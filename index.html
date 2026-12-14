@@ -185,7 +185,7 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
  box.append(el('p','dg','Lørdag 28. august 2027'));
  if(kir.length)box.append(pt(VIELSE_KL||'Tidspunkt følger','Vielse','Tiny Church, Nordhavn','',kir));
  if(fest.length)box.append(pt('16–22','Fejring','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet fejring med bobler, små retter og god musik.',fest));
- if(spa.length){box.append(el('p','dg','Søndag 29. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Reservér dagen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK.'),spa))}
+ if(spa.length){box.append(el('p','dg','Søndag 29. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Reservér dagen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er på egen regning.'),spa))}
  const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
  const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Signe & Nicolais bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+(fest.length?'Fejring på Nordhus kl. 16–22. ':'')+'signeognicolai.dk','END:VEVENT']];
  if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa på Hotel Skansen med Signe & Nicolai','LOCATION:Hotel Skansen\\, Båstad','DESCRIPTION:Tidspunkt følger. signeognicolai.dk','END:VEVENT']);
@@ -204,7 +204,7 @@ function visP(){const box=$('#plist');box.innerHTML='';
   box.append(d)});
  if(spaJa()){const v=el('div','vaer');v.append(el('p','q','Værelse på Hotel Skansen'));
   const rb=(k,h,sm)=>{const b=el('button','btn'+(vaer===k?' on':''),h);b.type='button';b.dataset.r=k;b.append(el('small',null,sm));return b};
-  v.append(rb('tennis','Tennispavillon','Inkluderet'),rb('hav','Havudsigt','+999 SEK – betales selv'));box.append(v)}}
+  v.append(rb('tennis','Tennispavillon','Inkluderet'),rb('hav','Havudsigt','+999 SEK på egen regning'));box.append(v)}}
 function vis(){
  const n=(inv.adults||0)+(inv.kids||0),en=ene();
  $('#hi').textContent='Kære '+inv.name;
