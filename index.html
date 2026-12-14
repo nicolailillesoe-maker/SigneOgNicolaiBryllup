@@ -122,7 +122,6 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <section class="prog" id="prog" aria-label="Program">
       <h2 id="prog-h">Program</h2>
       <div id="prog-l"></div>
-      <a class="btn main" id="kal" download="bryllup-nicolai-og-signe.ics" href="#">Læg i kalenderen</a>
     </section>
 
     <div class="rsvp" id="rsvp">
@@ -186,11 +185,7 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
  if(kir.length)box.append(pt(VIELSE_KL||'Tidspunkt følger','Vielse','Tiny Church, Nordhavn','',kir));
  if(fest.length)box.append(pt('16–22','Fejring','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet fejring med bobler, små retter og god musik.',fest));
  if(spa.length){box.append(el('p','dg','Søndag 29. – mandag 30. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er for egen regning.')+' Vi giver lidt vin til middagen søndag, men ellers er drikkevarer for egen regning.',spa))}
- const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
- const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Signe & Nicolais bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+(fest.length?'Fejring på Nordhus kl. 16–22. ':'')+'signeognicolai.dk','END:VEVENT']];
- if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270831','SUMMARY:Spa på Hotel Skansen med Signe & Nicolai','LOCATION:Hotel Skansen\\, Båstad','DESCRIPTION:Tidspunkt følger. signeognicolai.dk','END:VEVENT']);
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//signeognicolai.dk//DA','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n');
- $('#kal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#prog').hidden=false}
+ $('#prog').hidden=false}
 function visP(){const box=$('#plist');box.innerHTML='';
  PL().forEach(p=>{const a=ps[p.id]||{};const d=el('div','pp');d.dataset.pid=p.id;d.append(el('div','pn',p.navn));
   const row=(k,navn,sub)=>{const r=el('div','ev');const l=el('div','el',navn);if(sub)l.append(el('small',null,sub));r.append(l);
