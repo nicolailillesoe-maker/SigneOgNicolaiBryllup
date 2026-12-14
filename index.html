@@ -128,7 +128,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
     <div class="rsvp" id="rsvp">
       <p class="nyt" id="nyt" hidden></p>
       <h2 id="rq">Kan I komme?</h2>
-      <p class="fr">Svar senest 1. juni 2027</p>
+      <p class="fr" id="frist1">Svar senest 1. juni 2027</p>
       <div id="plist"></div>
       <div class="two-btn" id="samlet"><button class="btn" id="ja" type="button">Vi kommer</button><button class="btn" id="nej" type="button">Vi kan desværre ikke</button></div>
       <div id="jaflt" hidden>
@@ -139,7 +139,7 @@ h1{font:400 clamp(44px,12vw,64px)/1.12 "Libre Caslon Display",Georgia,serif;marg
       <p class="err" id="err" role="alert"></p>
       <button class="btn main" id="send" type="button">Send svar</button>
     </div>
-    <div class="tak" id="tak" hidden><p class="big" id="tak-h"></p><p id="tak-p"></p><p class="fr" style="margin:8px 0 0">Svarfrist 1. juni 2027 – indtil da kan svaret rettes her.</p><button class="link" id="ret" type="button">Ret svar</button></div>
+    <div class="tak" id="tak" hidden><p class="big" id="tak-h"></p><p id="tak-p"></p><p class="fr" id="frist2" style="margin:8px 0 0">Svarfrist 1. juni 2027 – indtil da kan svaret rettes her.</p><button class="link" id="ret" type="button">Ret svar</button></div>
   </section>
 
   <section id="hent" hidden><p class="lead" style="margin-top:20px">Vi henter jeres invitation …</p><p class="txt">Et øjeblik.</p></section>
@@ -185,10 +185,10 @@ function program(mode){const box=$('#prog-l');box.innerHTML='';const pl=PL(),sva
  box.append(el('p','dg','Lørdag 28. august 2027'));
  if(kir.length)box.append(pt(VIELSE_KL||'Tidspunkt følger','Vielse','Tiny Church, Nordhavn','',kir));
  if(fest.length)box.append(pt('16–22','Fejring','Nordhus, Århusgade 124A, Nordhavn','Festlig, hyggelig og afslappet fejring med bobler, små retter og god musik.',fest));
- if(spa.length){box.append(el('p','dg','Søndag 29. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Reservér dagen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er for egen regning.'),spa))}
+ if(spa.length){box.append(el('p','dg','Søndag 29. – mandag 30. august 2027'));box.append(pt('Tidspunkt følger','Spa på Hotel Skansen','Båstad, Sverige','Med overnatning og middag om aftenen. Reservér dagen.'+(svar&&PM&&VAER[vaer]?' Værelse: '+VAER[vaer]+'.':svar?'':' Værelse i tennispavillonen er inkluderet – det kan opgraderes til havudsigt for 999 SEK. Opgraderingen er for egen regning.')+' Vi giver lidt vin til middagen søndag, men ellers er drikkevarer for egen regning.',spa))}
  const nu=new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',uid=()=>Math.random().toString(36).slice(2)+'@signeognicolai.dk';
  const ev=[['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART:20270828T140000Z','DTEND:20270828T200000Z','SUMMARY:Signe & Nicolais bryllup','LOCATION:Nordhus\\, Århusgade 124A\\, Nordhavn','DESCRIPTION:'+(kir.length?'Vielse i Tiny Church (tidspunkt følger). ':'')+(fest.length?'Fejring på Nordhus kl. 16–22. ':'')+'signeognicolai.dk','END:VEVENT']];
- if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270830','SUMMARY:Spa på Hotel Skansen med Signe & Nicolai','LOCATION:Hotel Skansen\\, Båstad','DESCRIPTION:Tidspunkt følger. signeognicolai.dk','END:VEVENT']);
+ if(spa.length)ev.push(['BEGIN:VEVENT','UID:'+uid(),'DTSTAMP:'+nu,'DTSTART;VALUE=DATE:20270829','DTEND;VALUE=DATE:20270831','SUMMARY:Spa på Hotel Skansen med Signe & Nicolai','LOCATION:Hotel Skansen\\, Båstad','DESCRIPTION:Tidspunkt følger. signeognicolai.dk','END:VEVENT']);
  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//signeognicolai.dk//DA','CALSCALE:GREGORIAN',...ev.flat(),'END:VCALENDAR'].join('\r\n');
  $('#kal').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);$('#prog').hidden=false}
 function visP(){const box=$('#plist');box.innerHTML='';
@@ -209,6 +209,7 @@ function vis(){
  const n=(inv.adults||0)+(inv.kids||0),en=ene();
  $('#hi').textContent='Kære '+inv.name;
  PM=PL().length>0;
+ {const fr=inv.gruppe==='Nærmeste familie'?'1. marts 2027':'1. juni 2027';$('#frist1').textContent='Svar senest '+fr;$('#frist2').textContent='Svarfrist '+fr+' – indtil da kan svaret rettes her.'}
  $('#intro').textContent='Den sidste weekend i august siger vi ja til hinanden – og vi håber, at '+((PM?PL().length===1:en)?'du':'I')+' vil være med til at fejre os.';
  if(PM){inv.church=PL().some(p=>p.kirke);inv.spa=PL().some(p=>p.spa);inv.kids=PL().filter(p=>p.barn).length}
  $('#rq').textContent=en?'Kan du komme?':'Kan I komme?';
