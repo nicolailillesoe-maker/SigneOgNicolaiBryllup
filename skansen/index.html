@@ -39,6 +39,7 @@ h2 small{margin-left:6px;color:var(--mut)}
 .p.nej{color:var(--mut);text-decoration:line-through}
 .p.mangler{color:var(--rust);border-color:var(--gold)}
 .r .note{margin:8px 0 0;font:400 14px var(--sans);color:var(--plum);background:var(--paper);padding:6px 10px;border-left:2px solid var(--gold)}
+.kost{margin:10px 0 0;text-align:center;font:500 13px var(--sans);color:var(--plum)}
 .tom{font-style:italic;color:var(--mut);margin:6px 0 0}
 .foot{margin:24px 0 0;text-align:center;font:500 12px var(--sans);color:var(--mut)}
 .foot button{margin-left:6px;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--plum);font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;padding:6px 0}
@@ -53,6 +54,7 @@ h2 small{margin-left:6px;color:var(--mut)}
   <p class="msg" id="msg">Henter …</p>
   <div id="ud" hidden>
     <div class="tiles" id="tiles"></div>
+    <p class="kost" id="kost"></p>
     <div id="lister"></div>
     <p class="foot">Opdateret <span id="tid"></span><button id="opd" type="button">Opdater</button></p>
   </div>
@@ -78,9 +80,11 @@ function vis(j){
  const te=ja.filter(r=>r.vaerelse==='tennis').length,ha=ja.filter(r=>r.vaerelse==='hav').length,uv=ja.length-te-ha;
  const T=$('#tiles');T.innerHTML='';
  T.append(tile(ja.length,'Værelser bekræftet',`${te} tennis · ${ha} havudsigt`+(uv?` · ${uv} ikke valgt`:''),true),tile(pj,'Gæster bekræftet',pj===1?'person':'personer'),tile(pm,'Mangler svar',`${ma.length} ${ma.length===1?'værelse':'værelser'} venter`),tile(nej.length,'Afbud',nej.length===1?'invitation':'invitationer'));
+ const alle=ja.flatMap(r=>r.ps.filter(p=>p.svar==='ja')),kv=alle.filter(p=>p.kost==='vegetar').length,kg=alle.filter(p=>p.kost==='vegan').length,kn=ja.filter(r=>r.note).length;
+ $('#kost').textContent=pj?`Mad blandt bekræftede: ${kv} vegetar · ${kg} vegan · ${kn} med bemærkning (allergier m.m.)`:'';
  const L=$('#lister');L.innerHTML='';
  const kort=r=>{const d=el('div','r');const top=el('div','top');const jn=r.ps.filter(p=>p.svar==='ja').map(p=>p.navn);top.append(el('span','n',r.st==='ja'?(jn.length<2?jn[0]:jn.slice(0,-1).join(', ')+' og '+jn[jn.length-1]):r.navn));if(r.st==='ja'){const ty=el('span','ty'+(r.vaerelse==='hav'?' hav':''),VAER[r.vaerelse]||'Værelse ikke valgt');top.append(ty)}d.append(top);
-  const ps=el('div','ps');r.ps.forEach(p=>ps.append(el('span','p '+p.svar,p.navn+(p.svar==='mangler'?' · mangler svar':''))));d.append(ps);
+  const ps=el('div','ps');r.ps.forEach(p=>ps.append(el('span','p '+p.svar,p.navn+(p.svar==='mangler'?' · mangler svar':p.svar==='ja'&&(p.kost==='vegetar'||p.kost==='vegan')?' · '+p.kost:''))));d.append(ps);
   if(r.note)d.append(el('p','note','Bemærkning: '+r.note));return d};
  const sek=(h,list,tom)=>{const x=el('h2',null,h);x.append(el('small',null,String(list.length)));L.append(x);if(!list.length)L.append(el('p','tom',tom));list.forEach(r=>L.append(kort(r)))};
  sek('Bekræftede værelser',ja,'Ingen bekræftet endnu.');sek('Mangler svar',ma,'Alle har svaret.');if(nej.length)sek('Afbud',nej,'');
